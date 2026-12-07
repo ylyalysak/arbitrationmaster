@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реєстр арбітражних регламентів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a white legal register. Black type and hairline rules carry the structure; green, blue and pink mark the kind of institution and the state of each fact. One theme by choice. */
+:root{
+  --bg:#ffffff;
+  --ink:#151517;
+  --muted:#62636b;
+  --line:#e2e3e8;
+  --green:#3a8c64;  --green-t:#e8f4ee;
+  --blue:#4170b8;   --blue-t:#e9eff9;
+  --pink:#d0739a;   --pink-t:#fbecf2;  --pink-ink:#a24a70;
+  --font-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.mast{border-bottom:2px solid var(--ink);background:var(--bg)}
+.mast-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding-bottom:14px}
+.brand svg{flex:none}
+.brand b{display:block;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.brand span{display:block;font-size:12.5px;color:var(--muted)}
+nav.tabs{display:flex;gap:2px;flex-wrap:wrap;align-self:flex-end}
+nav.tabs a{color:var(--ink);text-decoration:none;padding:10px 12px 12px;font-size:14.5px;border-bottom:3px solid transparent;margin-bottom:-2px}
+nav.tabs a:hover{border-bottom-color:var(--line)}
+nav.tabs a[aria-current="page"]{border-bottom-color:var(--green);font-weight:600}
+.asof{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.asof .wrap{padding-top:9px;padding-bottom:9px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.asof strong{font-family:var(--font-mono);font-weight:500;color:var(--ink);font-size:12.5px;display:inline-flex;align-items:center;gap:7px}
+.asof strong::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
+main.wrap{padding-top:36px;padding-bottom:64px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);max-width:68ch;margin:10px 0 0}
+h1.page{font-family:var(--font-display);font-weight:600;font-size:36px;line-height:1.15;letter-spacing:-.015em;margin-top:8px}
+h2.sec{font-family:var(--font-display);font-weight:600;font-size:21px;margin:36px 0 12px;padding-top:12px;border-top:1px solid var(--ink)}
+.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:26px 0 8px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.field input,.field select{font:inherit;padding:9px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--ink);min-width:300px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 11px;border-radius:3px;cursor:pointer}
+.chipbtn:hover{border-color:var(--ink)}
+.chipbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.latest{display:grid;gap:0;margin:22px 0 0;border-top:1px solid var(--line)}
+.latest a.row{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.latest a.row:hover strong{text-decoration:underline}
+.latest .x{color:var(--muted);font-size:13.5px}
+@media (max-width:640px){.latest a.row{grid-template-columns:1fr}}
+/* register list */
+.reg{border-top:2px solid var(--ink)}
+.reg-head,.reg-row{display:grid;grid-template-columns:118px minmax(0,2.2fr) minmax(0,1.5fr) 104px minmax(0,1.1fr) 92px;gap:16px;align-items:baseline}
+.reg-head{font-size:12px;color:var(--muted);padding:8px 0 8px 16px;border-bottom:1px solid var(--line)}
+.reg-row{padding:16px 0 16px 16px;border-bottom:1px solid var(--line);position:relative;color:var(--ink);text-decoration:none}
+.reg-row::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:2px;background:var(--k)}
+.reg-row:hover{background:#fafafb}
+.reg-row:hover .nm{text-decoration:underline}
+.reg-row .cd{font-family:var(--font-mono);font-weight:600;font-size:18px}
+.reg-row .nm{font-weight:500}
+.reg-row .ct{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.reg-row .go{color:var(--blue);font-size:13.5px;text-align:right}
+@media (max-width:860px){.reg-head{display:none}.reg-row{grid-template-columns:1fr;gap:4px}.reg-row .go{text-align:left}}
+.k-com{--k:var(--green)}.k-inv{--k:var(--blue)}.k-cmd{--k:var(--pink)}.k-mar{--k:var(--ink)}
+.tag{display:inline-block;font-size:11.5px;font-family:var(--font-mono);padding:1px 7px;border-radius:3px;white-space:nowrap;border:1px solid currentColor}
+.tag.com{color:var(--green)}.tag.inv{color:var(--blue)}.tag.cmd{color:var(--pink-ink)}.tag.mar{color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:4px;border-radius:2px;background:var(--k);display:inline-block}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:.92em}
+.check{display:inline-block;font-size:11px;font-family:var(--font-mono);background:var(--pink-t);color:var(--pink-ink);border-radius:3px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.ok{display:inline-block;font-size:11px;font-family:var(--font-mono);background:var(--green-t);color:var(--green);border-radius:3px;padding:1px 6px;white-space:nowrap}
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0;font-size:14px}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0}
+.panel{padding:4px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px}
+@media (max-width:860px){.two{grid-template-columns:1fr;gap:0}}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:3px;padding:7px 12px;text-decoration:none;font-size:13.5px;color:var(--ink);background:var(--bg)}
+.linkbtn:hover{background:var(--ink);color:#fff}
+.inst-head{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:end;padding-bottom:16px;border-bottom:4px solid var(--k)}
+.inst-head .big{font-family:var(--font-mono);font-weight:600;font-size:44px;line-height:1}
+.inst-head h1{font-family:var(--font-display);font-weight:600;font-size:28px;line-height:1.2}
+@media (max-width:640px){.inst-head{grid-template-columns:1fr}}
+table.facts{width:100%;border-collapse:collapse;font-size:14px}
+table.facts th,table.facts td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+
+table.facts th{width:24%;font-weight:500}
+table.facts td.ref{width:15%;font-family:var(--font-mono);font-size:12.5px;color:var(--blue)}
+.src{font-size:12px;white-space:nowrap}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table.cmp{border-collapse:collapse;font-size:13.5px;min-width:1500px;width:100%}
+table.cmp th,table.cmp td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.cmp thead th{position:sticky;top:0;background:var(--bg);font-family:var(--font-mono);font-size:13px;border-bottom:1px solid var(--ink)}
+table.cmp thead th a{color:var(--ink)}
+table.cmp tbody th{font-weight:500;min-width:170px;background:var(--bg);position:sticky;left:0;padding-right:16px}
+.clause{font-family:var(--font-mono);font-size:12.8px;line-height:1.6;background:var(--green-t);border-left:3px solid var(--green);padding:14px 16px;white-space:pre-wrap;margin:0}
+.btn{font:inherit;font-size:13.5px;border:1.5px solid var(--ink);color:var(--ink);background:var(--bg);border-radius:3px;padding:6px 12px;cursor:pointer}
+.btn:hover{background:var(--ink);color:#fff}
+ol.timeline{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+ol.timeline li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
+@media (max-width:560px){ol.timeline li{grid-template-columns:1fr;gap:4px}}
+.date{font-family:var(--font-mono);font-size:12.8px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kind{font-size:11px;font-family:var(--font-mono);border-radius:3px;padding:1px 6px;margin-right:8px;border:1px solid currentColor}
+.kind.rules{color:var(--green)}.kind.fees{color:var(--pink-ink)}.kind.law{color:var(--blue)}.kind.cons{color:var(--ink)}
+ul.plain,ol.plain{margin:6px 0 0;padding-left:18px}
+ul.plain li,ol.plain li{margin:4px 0}
+.hist{display:grid;gap:18px}
+.hist .ed{position:relative;padding-left:22px}
+.hist .ed::before{content:"";position:absolute;left:3px;top:8px;width:9px;height:9px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.hist .ed::after{content:"";position:absolute;left:8px;top:21px;bottom:-18px;width:1px;background:var(--line)}
+.hist .ed:last-child::after{display:none}
+.hist .ed.cur::before{border-color:var(--green);background:var(--green)}
+.hist h3{font-family:var(--font-body);font-size:15px;font-weight:600}
+.linkbtn.primary{background:var(--ink);color:#fff}
+.linkbtn.primary:hover{background:var(--green);border-color:var(--green)}
+.itabs{display:flex;flex-wrap:wrap;gap:2px;margin:40px 0 0;border-bottom:2px solid var(--ink)}
+.itabs button{font:inherit;font-size:15px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px 11px;cursor:pointer;color:var(--ink)}
+.itabs button:hover{border-bottom-color:var(--line)}
+.itabs button[aria-selected="true"]{border-bottom-color:var(--blue);font-weight:600}
+.itabs .n{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);font-weight:400}
+#ipanel{padding-top:14px}
+ul.ilist{list-style:none;margin:0;padding:0}
+ul.ilist li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.ilist li .small{margin-top:3px}
+h3.sub{font-family:var(--font-body);font-size:15px;font-weight:600;margin:28px 0 8px}
+.reg-row a.cd{color:var(--ink);text-decoration:none}
+.reg-row a.nm{color:var(--ink);text-decoration:none}
+.reg-row a.nm:hover{text-decoration:underline}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.side p{margin:0 0 8px}
+footer{border-top:2px solid var(--ink);padding:18px 0 34px;color:var(--muted);font-size:13px}
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+.toggle label{font-size:13px;display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:3px;padding:5px 9px;cursor:pointer;font-family:var(--font-mono)}
+.toggle input{accent-color:var(--green)}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px;border-top:2px solid var(--ink)}
+.cand{padding:14px 0;border-bottom:1px solid var(--line)}
+.cand .cd{font-family:var(--font-mono);font-weight:600;font-size:17px}
+.hidden{display:none !important}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="brand" href="#catalog" aria-label="Реєстр регламентів, на головну">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="3" width="5" height="24" rx="1" fill="#151517"/><rect x="9.5" y="3" width="5" height="24" rx="1" fill="#3a8c64"/><rect x="17" y="3" width="5" height="24" rx="1" fill="#4170b8"/><rect x="24.5" y="3" width="4" height="24" rx="1" fill="#d0739a"/></svg>
+      <div><b>Реєстр регламентів</b><span>арбітражні правила в одному місці</span></div>
+    </a>
+    <nav class="tabs" aria-label="Розділи">
+      <a href="#catalog" data-view="catalog">Каталог</a>
+      <a href="#compare" data-view="compare">Порівняння</a>
+      <a href="#costs" data-view="costs">Вартість</a>
+      <a href="#tracker" data-view="tracker">Трекер змін</a>
+      <a href="#alerts" data-view="alerts">Оповіщення</a>
+      <a href="#candidates" data-view="candidates">Кандидати</a>
+    </nav>
+  </div>
+</header>
+<div class="asof" role="note">
+  <div class="wrap"><strong>Станом на 16.11.2026.</strong><span>Кожен факт має посилання на джерело. Позначка <span class="check">перевірити</span> означає, що факт не звірено з офіційним текстом. База не є юридичною консультацією: перед використанням звіряйте з чинною редакцією правил.</span></div>
+</div>
+
+<main class="wrap" id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">Проєкт курсу «Цифрові інструменти». Команда: Юлія Лисак, Христина Борщук. Дані зібрано з офіційних сайтів інституцій і публікацій юридичних фірм; дата перевірки вказана біля кожної інституції.</div>
+</footer>
+
+<script>
+const AS_OF = "16.11.2026";
+
+/* ---------- Sources ---------- */
+const S = {
+  iccRules:{t:"ICC: 2026 Arbitration Rules (офіційна сторінка)",u:"https://iccwbo.org/dispute-resolution/dispute-resolution-services/arbitration/rules-procedure/2026-arbitration-rules/"},
+  iccPdf:{t:"ICC: Arbitration Rules 2026, PDF",u:"https://iccwbo.org/wp-content/uploads/sites/3/2026/06/ICC_2026_Arbitration_Rules_2014_Mediation_Rules_EN.pdf"},
+  iccCmp:{t:"ICC: порівняльна версія 2021/2026, PDF",u:"https://iccwbo.org/wp-content/uploads/sites/3/2026/06/ICC-Arbitration-Rules-2021-and-2026-compared-version-1.pdf"},
+  iccNote:{t:"ICC: Note to Parties and Arbitral Tribunals (1.06.2026), PDF",u:"https://iccwbo.org/wp-content/uploads/sites/3/2026/06/2026_ICC_Note-to-Parties-and-AT.pdf"},
+  iccNotes:{t:"ICC: Practice notes, forms and checklists",u:"https://iccwbo.org/dispute-resolution/dispute-resolution-services/arbitration/practice-notes-forms-and-checklists/"},
+  iccClauses:{t:"ICC: Arbitration Clauses 2026, PDF",u:"https://iccwbo.org/wp-content/uploads/sites/3/2026/09/2026_ICC_Arbitration_Clauses_EN.pdf"},
+  iccProc:{t:"ICC: Arbitration Procedure (пороги прискореної процедури)",u:"https://iccwbo.org/dispute-resolution/dispute-resolution-services/arbitration/rules-procedure/arbitration-procedure/"},
+  iccCosts:{t:"ICC: Costs and Payment",u:"https://iccwbo.org/dispute-resolution/dispute-resolution-services/arbitration/costs-and-payment/"},
+  iccCalc:{t:"ICC: Costs calculator",u:"https://iccwbo.org/dispute-resolution/dispute-resolution-services/arbitration/costs-and-payment/costs-calculator/"},
+  iccScale:{t:"LexMea: ICC Arb 2026, Appendix III (відтворення Шкали)",u:"https://lexmea.de/en/gesetz/icc-arb-2026/part-ii"},
+  kluwerIcc:{t:"Kluwer Arbitration Blog: The 2026 ICC Arbitration Rules, practical guide",u:"https://legalblogs.wolterskluwer.com/arbitration-blog/the-2026-icc-arbitration-rules-a-practical-guide-for-counsel-to-the-most-significant-overhaul-in-a-decade/"},
+  goodwinIcc:{t:"Goodwin: ICC Arbitration Rules Effective June 1, 2026",u:"https://www.goodwinlaw.com/en/insights/publications/2026/06/alerts-practices-ip-icc-arbitration-rules-key-changes"},
+  jonesIcc:{t:"Jones Day: The 2026 Revisions to the ICC Arbitration Rules",u:"https://www.jonesday.com/en/insights/2026/06/the-2026-revisions-to-the-icc-arbitration-rules-enter-into-force"},
+  silkinIcc:{t:"Lewis Silkin: The 2026 ICC Arbitration Rules (нова Шкала зборів)",u:"https://www.lewissilkin.com/insights/2026/08/18/the-2026-icc-arbitration-rules-an-update-for-international-dispute-resolution-102nq7h"},
+  mayerIcc21:{t:"Mayer Brown: ICC Arbitration Rules 2021, 10 key changes",u:"https://www.mayerbrown.com/en/perspectives-events/publications/2021/01/icc-arbitration-rules-2021-10-key-changes-you-need-to-know"},
+  iccEpp:{t:"ICC: Expedited Procedure Provisions, Eight Years On (2026), PDF",u:"https://iccwbo.org/wp-content/uploads/sites/3/2026/01/2026_ICC_REPORT_Expedited-Procedure-Provisions–Eight-Years-On_ENG.pdf"},
+
+  icdrPage:{t:"AAA-ICDR: International Rules, Forms & Fee Schedule",u:"https://www.adr.org/rules-forms-and-fees/international/"},
+  icdrPdf:{t:"ICDR: International Dispute Resolution Procedures (1.03.2021), PDF",u:"https://www.adr.org/media/f5pcg32c/2026_international_dispute_resolution_procedures.pdf"},
+  icdrFees:{t:"ICDR: International Arbitration and Mediation Fee Schedule 2026, PDF",u:"https://www.icdr.org/sites/default/files/document_repository/2026_international-arbitration-feeschedule.pdf"},
+  icdrFees25:{t:"AAA-ICDR: International Arbitration Fee Schedule (1.09.2025)",u:"https://www.adr.org/rules-forms-and-fees/international/international-arbitration-fee-schedule-sep-2025"},
+  icdrGuide:{t:"ICDR: A Guide to ICDR Case Management, PDF",u:"https://icdr.org/sites/default/files/document_repository/A_Guide_to_ICDR_Case_Management-LM.pdf"},
+  icdrAbout:{t:"ICDR: About (AAA WebFile)",u:"https://www.icdr.org/about_icdr"},
+  icdrFile:{t:"AAA-ICDR: International Arbitration and Mediation Fee Schedule (1.09.2025), PDF",u:"https://www.adr.org/media/y45f2k0z/2026_international-arbitration-feeschedule.pdf"},
+  reedIcdr:{t:"Reed Smith: Key revisions to the ICDR rules (2021)",u:"https://www.reedsmith.com/de/perspectives/2021/03/key-revisions-to-the-icdr-arbitration-and-mediation-rules"},
+  linkIcdr:{t:"Linklaters: ICDR introduces 2021 rules amendments",u:"https://www.linklaters.com/insights/blogs/arbitrationlinks/2021/march/icdr-introduces-2021-rules-amendments"},
+  mccIcdr:{t:"McCarthy Tétrault: ICDR Procedures take effect March 1, 2021",u:"https://mccarthy.ca/en/insights/blogs/international-arbitration-blog/timely-and-necessary-updates-icdrs-international-dispute-resolution-procedures-take-effect-march-1-2021"},
+  mayerIcdr:{t:"Mayer Brown: ICDR International Arbitration and Mediation Rules 2021",u:"https://www.mayerbrown.com/en/perspectives-events/publications/2021/04/the-icdrs-international-arbitration-and-mediation-rules-2021-key-amendments-including-four-novel-changes-not-seen-in-other-recently-released-institutional-rules"},
+  crowIcdr:{t:"Crowell: New ICDR Arbitration Rules (2014)",u:"https://www.crowell.com/NewsEvents/AlertsNewsletters/all/New-ICDR-Arbitration-Rules-A-Stride-Towards-Efficiency"},
+  akinCmp:{t:"Akin Gump: Comparison of key international arbitration rules (2023), PDF",u:"https://www.akingump.com/a/web/cKHA3xwct2FFkZsJfHWGrW/comparison-of-key-international-arbitration-rules-updated-march-2023.pdf"},
+
+  sccPage:{t:"SCC: Arbitration Rules English (2023)",u:"https://sccarbitrationinstitute.se/en/scc-arbitration-rules-english-2023"},
+  sccPdf:{t:"SCC: Arbitration Rules 2023, PDF",u:"https://sccarbitrationinstitute.se/wp-content/uploads/2024/12/SCC_Arbitration_Rules_2023_English.pdf"},
+  sccExp:{t:"SCC: Expedited Arbitration Rules (2023)",u:"https://sccarbitrationinstitute.se/en/scc-expedited-arbitration-rules-english-2023/"},
+  sccCalc:{t:"SCC: Cost calculator",u:"https://sccarbitrationinstitute.se/en/our-services/cost-calculator/"},
+  sccPolicy:{t:"SCC: Rules and policy news (огляд правил, practice notes)",u:"https://sccarbitrationinstitute.se/en/subject/rules-policy/"},
+  sccPlat:{t:"SCC: Security on the SCC Platform",u:"https://sccarbitrationinstitute.se/en/case-management/security/"},
+  sccPlatG:{t:"SCC: SCC Platform guidelines 2026, PDF",u:"https://sccarbitrationinstitute.se/wp-content/uploads/2026/06/SCC_Platform_guidelines_2026.pdf"},
+  sccInv:{t:"SCC: Investment disputes (ліміт EUR 100 млн для калькулятора)",u:"https://sccarbitrationinstitute.se/en/services/investment-disputes"},
+  sccFee:{t:"LexMea: SCC Arb 2023, Appendix IV (реєстраційний збір)",u:"https://lexmea.de/en/gesetz/scc-arb/appendix-iv"},
+  linkScc:{t:"Linklaters: SCC (toolkit)",u:"https://www.linklaters.com/knowledge/topics-hub/toolkits/dispute-toolkit/arbitration/arbitral-institutions-and-clauses/scc"},
+  acerisScc:{t:"Aceris Law: New 2023 SCC Arbitration Rules",u:"https://www.acerislaw.com/new-2023-scc-arbitration-rules/"},
+
+  icsidRes:{t:"ICSID: 2022 Rules and Regulations, Resources",u:"https://icsid.worldbank.org/rules-regulations/2022-rules-and-regulations/resources"},
+  icsidPub:{t:"ICSID: Rules and Regulations (усі редакції)",u:"https://icsid.worldbank.org/resources/publications/rules-and-regulations"},
+  icsidOver:{t:"ICSID: Overview of an Arbitration (2022 Rules)",u:"https://icsid.worldbank.org/procedures/arbitration/convention/overview/2022"},
+  icsidTime:{t:"ICSID: Time Limits (2022)",u:"https://icsid.worldbank.org/procedures/arbitration/convention/time-limits"},
+  icsidExp:{t:"ICSID: Expedited Arbitration (2022 Rules)",u:"https://icsid.worldbank.org/procedures/arbitration/convention/expedited-arbitration/2022"},
+  icsidCost:{t:"ICSID: Cost of Proceedings",u:"https://icsid.worldbank.org/services/cost-of-proceedings"},
+  icsidFees:{t:"ICSID: Schedule of Fees (2023)",u:"https://icsid.worldbank.org/services/cost-of-proceedings/schedule-fees/2023"},
+  icsidFee23:{t:"ICSID: Revised Schedule of Fees effective July 1, 2023",u:"https://icsid.worldbank.org/news-and-events/news-releases/revised-schedule-fees-effective-july-1-2023"},
+  icsidCla:{t:"ICSID: Model Clauses",u:"https://icsid.worldbank.org/resources/content/model-clauses"},
+  icsidClaNews:{t:"ICSID: study of contract-based cases and new Model Clauses",u:"https://icsid.worldbank.org/news-and-events/news-releases/icsid-publishes-first-study-contract-based-cases-statistics-and-clauses"},
+  icsidUnc:{t:"ICSID: Comparing ICSID and UNCITRAL-Administered Arbitration (06.2025), PDF",u:"https://icsid.worldbank.org/sites/default/files/publications/Comparing%20ICSID%20and%20UNCITRAL-Administered%20Arbitration%20June%202025.pdf"},
+  icsidUncReg:{t:"ICSID: UNCITRAL arbitration, registration and fees",u:"https://icsid.worldbank.org/procedures/arbitration/uncitral/registration"},
+  clearyIcsid:{t:"Cleary Gottlieb: Amended ICSID Arbitration Rules enter into force, PDF",u:"https://www.clearygottlieb.com/-/media/files/alert-memos-2022/amended-icsid-arbitration-rules-enter-into-force.pdf"},
+  braceIcsid:{t:"Bracewell: Eight key amendments of the 2022 ICSID Rules",u:"https://bracewell.com/node/57755"},
+  dlaIcsid:{t:"DLA Piper: The 2022 ICSID rule amendments",u:"https://www.dlapiper.com/insights/publications/2022/06/the-2022-icsid-rule-amendments-what-investors-and-states-need-to-know"},
+  djIcsid:{t:"Daily Jus: ICSID 2022, manifest lack of legal merit",u:"https://dailyjus.com/?p=273602"},
+
+  siacHome:{t:"SIAC: офіційний сайт",u:"https://siac.org.sg/"},
+  siacHi:{t:"SIAC: Highlights of the SIAC Rules 2025, PDF",u:"https://siac.org.sg/wp-content/uploads/2024/06/Highlights-of-the-SIAC-Rules-2025.pdf"},
+  siacFees:{t:"SIAC: Schedule of Fees 2025",u:"https://siac.org.sg/siac-schedule-of-fees-2025"},
+  siacCla:{t:"LexMea: SIAC Arb 2025, Model Clauses (відтворення)",u:"https://exam.lexmea.de/en/gesetz/siac-arb/7-2"},
+  covSiac:{t:"Covington: SIAC adopts updated arbitration rules (таблиця правил)",u:"https://www.cov.com/en/news-and-insights/insights/2024/12/the-singapore-international-arbitration-centre--adopts-updated-arbitration-rules"},
+  mondaqSiac:{t:"Mondaq: The revised 2025 SIAC Arbitration Rules (збори)",u:"https://www.mondaq.com/arbitration-dispute-resolution/1563292/the-revised-2025-siac-arbitration-rules"},
+  rtSiac:{t:"Rajah & Tann: New SIAC Rules, Schedule of Fees (SIAC Gateway)",u:"https://www.rajahtannasia.com/wp-content/uploads/2025/02/2025-02_New-SIAC-Rules-Schedule-of-Fees-in-Effect-from-1-Jan-2025.pdf"},
+  acerisSiacFee:{t:"Aceris Law: SIAC Schedule of Fees 2025 (копія), PDF",u:"https://www.acerislaw.com/wp-content/uploads/2024/12/SIAC-Schedule-of-Fees-2025.pdf"},
+  squireSiac:{t:"Squire Patton Boggs: The evolution of SIAC arbitration, PDF",u:"https://www.squirepattonboggs.com/media/ecqpmepi/the-evolution-of-siac-arbitration.pdf"},
+  cmsIcc:{t:"CMS: ICC Arbitration Rules 2026, key changes",u:"https://cms.law/en/int/legal-updates/ICC-Arbitration-Rules-2026-The-Key-Changes-at-a-Glance"},
+
+  gaftaArb:{t:"Gafta: Arbitration (правила і збори)",u:"https://www.gafta.com/Arbitration"},
+  gafta125:{t:"Gafta: Arbitration Rules No. 125 (1.07.2026), PDF",u:"https://www.gafta.com/media/3a0a4vep/125_july_2026.pdf"},
+  gafta126:{t:"Gafta: Expedited Arbitration Procedure Rules No. 126 (1.07.2026), PDF",u:"https://www.gafta.com/media/ohhaoq1g/126_july_2026.pdf"},
+  gaftaFaq:{t:"Gafta: Arbitration FAQ",u:"https://www.gafta.com/arbitration/arbitration-faq/"},
+  gaftaStats:{t:"Gafta: Arbitration statistics 2024/2025, PDF",u:"https://www.gafta.com/media/ggeivj15/gafta-arbitration-statistics-for-2025-for-website.pdf"},
+  gaftaGc25:{t:"Gafta: GC-2025-03 Contract changes 01.10.2025",u:"https://www.gafta.com/circulars/gc-2025-03-gafta-contract-changes-01-october-2025/"},
+  gaftaKyiv23:{t:"Gafta: Arbitration Rules changes 01.09.2023 (циркуляр GN/2023/171), PDF",u:"https://gaftakyiv.com/wp-content/uploads/2023/09/Gafta-rules-2023.pdf"},
+  interlegal:{t:"Interlegal: Updated GAFTA arbitration rules (14.08.2026)",u:"https://interlegal.com.ua/en/updated-gafta-arbitration-rules/"},
+  reed2018:{t:"Reed Smith: GAFTA contracts, latest amendments (2018)",u:"https://www.reedsmith.com/en/perspectives/2018/09/gafta-contracts-latest-amendments"},
+  reed2016:{t:"Mondaq / Reed Smith: New Gafta Rules No. 125 from 1.09.2016",u:"https://www.mondaq.com/uk/arbitration-dispute-resolution/523708/the-new-gafta-arbitration-rules-no-125-effective-for-contracts-dated-from-1-september-2016-key-changes-to-be-aware-of"},
+  lexisGafta:{t:"Lexis: Gafta 125 practice note (редакція 1.03.2022)",u:"https://app-prod-legal.azurewebsites.net/guidance/gafta-the-arbitration-process-under-gafta-arbitration-rules-no-125"},
+  hristich:{t:"D. Hristich: Gafta contracts and arbitration 2025",u:"https://danil-hristich.com/en/gafta-contracts-and-arbitration-2025-what-has-changed/"},
+
+  fosfaRules:{t:"FOSFA: Rules of Arbitration and Appeal",u:"https://www.fosfa.org/arbitration/rules-and-code-of-practice/rules-of-arbitration-and-appeal/"},
+  fosfaPdf:{t:"FOSFA: Rules of Arbitration and Appeal (1.04.2026), PDF",u:"https://www.fosfa.org/wp-content/uploads/2026/04/The-Rules-of-Arbitration-and-Appeal-1-April-2026.pdf"},
+  fosfaGuide:{t:"FOSFA: The Guide to Arbitration and Appeals",u:"https://fosfa.org/?p=14586"},
+  fosfaGuide24:{t:"FOSFA: Guide to Arbitration and Appeals (1.04.2024), PDF",u:"https://www.fosfa.org/wp-content/uploads/2024/04/The-Guide-to-Arbitration-and-Appeals-1-April-2024.pdf"},
+  fosfaCirc:{t:"FOSFA: Circulars",u:"https://www.fosfa.org/membership/circulars/"},
+  fosfaFees:{t:"FOSFA: Arbitration fees",u:"https://www.fosfa.org/arbitration/fees/"},
+  fosfaList:{t:"FOSFA: Rules of Arbitration (перелік редакцій)",u:"https://fosfa.org/?p=14583"},
+  aw87:{t:"Arbitration Watch, Issue 87 (березень 2026), PDF",u:"https://aacni.com/wp-content/uploads/2026/03/AW_Issue_-87.pdf"},
+  aw71:{t:"Arbitration Watch, Issue 71 (квітень 2024), PDF",u:"https://aacni.com/wp-content/uploads/2024/04/AW_Issue_-71.pdf"},
+  fortiorFosfa:{t:"Fortior Law: FOSFA arbitration",u:"https://fortiorlaw.com/news/fosfa-arbitration/"},
+  mtaher:{t:"M. Taher: FOSFA new arbitration rules",u:"http://www.mtaher.com/focus-details.aspx?id=73&t=FOSFA-new-Arbitration-Rules"},
+
+  lcia:{t:"Charles Russell Speechlys: LCIA announces consultation on revising rules",u:"https://www.charlesrussellspeechlys.com/en/insights/quick-reads/102mo7a-lcia-announces-consultation-on-revising-arbitration-rules/"},
+  lciaTr:{t:"Mondaq / Gowling: LCIA translations of 2020 Rules (07.2026)",u:"https://www.mondaq.com/uk/arbitration-dispute-resolution/1821170/lcia-puts-international-into-international-arbitration-with-nine-new-translations-of-its-arbitration-rules"},
+  lmaa:{t:"LMAA: The LMAA Terms",u:"https://lmaa.london/the-lmaa-terms/"},
+  lmaaAct:{t:"LMAA: Arbitration Act 2025",u:"https://lmaa.london/arbitration-act-2025/"},
+
+  crow12:{t:"Crowell: The 2012 ICC Rules of Arbitration",u:"https://www.crowell.com/NewsEvents/AlertsNewsletters/all/The-2012-ICC-Rules-of-Arbitration-New-Rules-New-Responsibilities"},
+  scc2017:{t:"SCC: Main changes, new 2017 SCC Rules, PDF",u:"https://sccarbitrationinstitute.se/wp-content/uploads/2024/12/main_changes_new_rules_2017.pdf"},
+  sccEaNote:{t:"SCC: Practice note, Emergency Arbitrator Decisions 2015-2016, PDF",u:"https://sccarbitrationinstitute.se/wp-content/uploads/2024/12/ea-practice-note-emergency-arbitrator-decisions-rendered-2015-2016.pdf"},
+  icsidConv:{t:"ICSID Convention, Regulations and Rules (2022), копія Aceris Law, PDF",u:"https://www.acerislaw.com/wp-content/uploads/2026/08/ICSID-Convention.pdf"},
+  icsidEfile:{t:"ICSID: electronic filing as default procedure",u:"https://icsid.worldbank.org/news-and-events/news-releases/icsid-makes-electronic-filing-its-default-procedure"},
+  icsidBox:{t:"ICSID: Personal Data Privacy Notice (файлообмін Box)",u:"https://icsid.worldbank.org/about/content/personal-data-privacy-notice-members"},
+  siacRulesPdf:{t:"SIAC Rules 2025, копія Aceris Law, PDF",u:"https://www.acerislaw.com/wp-content/uploads/2024/12/2025-SIAC-Rules.pdf"},
+  gafta2016:{t:"Gafta Rules No. 125 (2016), копія Aceris Law, PDF",u:"https://www.acerislaw.com/wp-content/uploads/2023/04/GAFTA-125.pdf"},
+  fosfa2021:{t:"FOSFA: Rules of Arbitration and Appeal (1.04.2021), PDF",u:"https://www.fosfa.org/wp-content/uploads/2022/04/The-Rules-to-Arbitration-and-Appeal-Revised-and-Effective-1-April-2021-.pdf"},
+  fosfa2012:{t:"FOSFA: Rules of Arbitration and Appeal (2012), копія Aceris Law, PDF",u:"https://www.acerislaw.com/wp-content/uploads/2023/04/FOSFA_Rules_of_Arbitration_and_Appeal_2012.pdf"},
+  lmaaNotes:{t:"LMAA: Notes on London Arbitration",u:"https://lmaa.london/notes-on-london-arbitration/"},
+  hk2018:{t:"HKIAC: 2018 Administered Arbitration Rules (1.11.2018)",u:"https://hkiac.org/node/2320"},
+  hk2018news:{t:"HKIAC: New Rules to come into force on 1 November 2018",u:"https://hkiac.org/node/2326"},
+  lciaRules:{t:"LCIA: Arbitration Rules 2020 (офіційна сторінка)",u:"https://lcia.org/Dispute_Resolution_Services/lcia-arbitration-rules-2020.aspx"},
+  lciaCosts:{t:"LCIA: Schedule of Arbitration Costs (2023)",u:"https://lcia.org/Dispute_Resolution_Services/schedule-of-costs.aspx"},
+  lciaCla:{t:"LCIA: Recommended Clauses",u:"https://lcia.org/Dispute_Resolution_Services/LCIA_Recommended_Clauses.aspx"},
+  lciaNews23:{t:"LCIA: Evolving the LCIA's services to users (2023, Guidance Note)",u:"https://lcia.org/News/evolving-the-lcias-services-to-users.aspx"},
+  linkLciaCost:{t:"Linklaters: Institutional and arbitrators' fees (LCIA)",u:"https://www.linklaters.com/knowledge/topics-hub/toolkits/dispute-toolkit/arbitration/costs/institutional-and-arbitrators-fees"},
+  reedLcia:{t:"Reed Smith: LCIA announces new measures (2023)",u:"https://www.reedsmith.com/es/perspectives/2023/11/the-lcia-announces-several-new-measures-to-update-its-services"},
+  nrfLcia:{t:"Norton Rose Fulbright: Modernisation of the LCIA Rules",u:"https://nortonrosefulbright.com/en/knowledge/publications/3ce0681f/modernisation-of-the-lcia-rules"},
+  cmsLcia:{t:"CMS: Arbitral rules, LCIA update (2020)",u:"https://cms.law/en/aut/legal-updates/arbitral-rules-the-start-of-a-season-of-change-lcia-update"},
+  aoLcia:{t:"A&O: LCIA introduces new arbitration rules",u:"https://www.allenovery.com/en-gb/global/news-and-insights/publications/lcia-introduces-new-arbitration-rules-to-improve-efficiency-and-effectiveness"},
+  sidleyLcia:{t:"Sidley: The 2020 LCIA Arbitration Rules",u:"https://www.sidley.com/en/insights/newsupdates/2020/09/the-2020-lcia-arbitration-rules-a-modest-but-innovative-update"},
+  wcLcia:{t:"White & Case: LCIA 2020 Rules",u:"https://www.whitecase.com/node/85936"},
+  milbankLcia:{t:"Milbank: Update to LCIA Arbitration Rules, PDF",u:"https://www.milbank.com/images/content/1/3/v2/139000/London-Litigation-Client-Alert-Update-to-LCIA-Arbitration-Rules.pdf"},
+  kluwerLcia:{t:"Kluwer Arbitration Blog: The LCIA publishes its 2020 Rules",u:"https://legalblogs.wolterskluwer.com/arbitration-blog/the-lcia-publishes-its-2020-rules-a-light-touch-update-to-meet-modern-needs/"},
+  mofoLcia:{t:"Morrison Foerster: The LCIA updates its rules",u:"https://mofo.com/resources/insights/200819-lcia-updates"},
+
+  lmaaCla:{t:"LMAA: LMAA Arbitration Clause, PDF",u:"https://lmaa.london/wp-content/uploads/2021/05/LMAA-ARBITRATION-CLAUSE.pdf"},
+  lmaaScp:{t:"LMAA: Small Claims Procedure 2021, PDF",u:"https://lmaa.london/wp-content/uploads/2022/11/LMAA-Small-Claims-Procedure-2021.pdf"},
+  lmaaIcp:{t:"LMAA: Intermediate Claims Procedure 2021, PDF",u:"https://lmaa.london/wp-content/uploads/2022/11/LMAA-Intermediate-Claims-Procedure-2021.pdf"},
+  lmaaNew:{t:"LMAA: New Terms and Procedures from 1 May 2021",u:"https://lmaa.london/new-lmaa-terms-and-procedures/"},
+  lmaaOld:{t:"LMAA: Earlier editions of the Terms",u:"https://lmaa.london/earlier-editions-of-the-terms/"},
+  lmaaStats:{t:"LMAA: Statistics of appointments and awards 2025",u:"https://lmaa.london/lmaa-statistics-of-appointments-and-awards-2025/"},
+  lmaa2012:{t:"LMAA: Terms 2012, PDF",u:"https://lmaa.london/wp-content/uploads/2020/08/2012Terms.pdf"},
+  hfwLmaa:{t:"HFW: The new LMAA Terms 2017",u:"https://www.hfw.com/?p=34025"},
+  hbLmaa:{t:"Haynes Boone: Key changes in LMAA Terms 2021, PDF",u:"https://www.haynesboone.com/news/publications/fiona-cain-in-maritime-risk-international.pdf"},
+
+  hkiacRules:{t:"HKIAC: 2024 Administered Arbitration Rules (офіційна сторінка)",u:"https://hkiac.org/arbitration/rules-practice-notes/hkiac-administered-2024"},
+  hkiacPr:{t:"HKIAC: Press release on the 2024 Rules",u:"https://hkiac.org/node/3318"},
+  hkiacFees:{t:"HKIAC: Fees under the 2024 Rules",u:"https://hkiac.org/node/3326"},
+  hkiacSched:{t:"HKIAC: Schedule of Fees (2024 Rules)",u:"https://hkiac.org/node/3325"},
+  hkiacPdf:{t:"Aceris Law: 2024 HKIAC Rules (копія тексту з застереженнями), PDF",u:"https://www.acerislaw.com/wp-content/uploads/2024/11/2024-HKIAC-ADMINISTERED-ARBITRATION-RULES-English.pdf"},
+  gan26:{t:"Global Arbitration News: HKIAC threshold and fees from 1.01.2026",u:"https://www.globalarbitrationnews.com/2026/01/02/effective-1-january-2026-increased-monetary-threshold-for-expedited-procedure-under-hkiac-rules-and-other-monetary-changes/"},
+  mofoHk:{t:"Morrison Foerster: HKIAC expansion of expedited procedure (12.2025)",u:"https://www.mofo.com/resources/insights/251219-hkiac-announces-key-updates-to-arbitration-procedures"},
+  hsfHk:{t:"HSF: HKIAC launches updated rules (2024)",u:"https://www.hsfkramer.com/notes/arbitration/2024-05/hkiac-launches-updated-rules"},
+  lwHk:{t:"Latham & Watkins: HKIAC 2024 Rules come into force, PDF",u:"https://www.lw.com/admin/upload/SiteAttachments/HKIACs-2024-Administered-Arbitration-Rules-Come-Into-Force.pdf"},
+  fangdaHk:{t:"Fangda: HKIAC 2024 Rules overview",u:"https://fangdalaw.com/en/content/print32_9822.html"},
+  weilHk:{t:"Weil: HKIAC publishes new 2024 rules",u:"https://european-disputes-blog.weil.com/china-hong-kong/hkiac-publishes-new-2024-administered-arbitration-rules/"},
+  djHk:{t:"Daily Jus: HKIAC 2024 Rules",u:"https://dailyjus.com/world/2024/09/hkiac-2024-rules-making-arbitration-better"},
+  hk2013:{t:"Aceris Law: HKIAC Rules 2013 (копія), PDF",u:"https://www.acerislaw.com/wp-content/uploads/2018/08/2013-HKIAC-Arbitration-Rules.pdf"},
+
+  icacReg:{t:"МКАС: Регламент зі змінами від 18.02.2025, PDF",u:"https://icac.org.ua/wp-content/uploads/Reglament_UA_MKAS_2025.pdf"},
+  icacReg18:{t:"МКАС: Регламент, чинний з 01.01.2018, PDF",u:"https://icac.org.ua/wp-content/uploads/Reglament-ISAS-pry-TPP-Ukrayiny.pdf"},
+  icacCla:{t:"МКАС: рекомендоване арбітражне застереження, PDF",u:"https://icac.org.ua/wp-content/uploads/Arbitrazhne-zasterezhennya.pdf"},
+  icacRep:{t:"МКАС: звіт за 2025 рік, PDF",u:"https://icac.org.ua/wp-content/uploads/report_ukr_2025.pdf"},
+  icacZm22:{t:"МКАС: зміни до Регламенту (рішення Президії ТПП від 01.07.2022), PDF",u:"https://icac.org.ua/wp-content/uploads/Zminy-do-Reglamentiv-MKAS-i-MAK.pdf"},
+  icacEn20:{t:"ICAC: amendments to the Rules from 1 November 2020",u:"https://icac.org.ua/en/novyny-ta-publikatsiyi/tpp-ukrayiny-zatverdyla-zminy-do-reglamentiv-mkas-i-mak-pry-tpp-ukrayiny/"},
+  icacRada24:{t:"Зміни до Регламенту МКАС від 12.07.2024 (zakon.rada.gov.ua)",u:"https://zakon.rada.gov.ua/rada/show/n0001571-24"},
+  icacLiga18:{t:"Ліга:Закон: Регламент МКАС (2018), ст. 10",u:"https://ips.ligazakon.net/document/SO3042"},
+  jvs:{t:"JVS: МКАС при ТПП України, збір, строки (оновлено 08.2026)",u:"https://jvs.law/uk/novyny/vyrishennya-sporiv/gennadij-tsirat-pro-mkas-pri-tpp-ukrayini-shho-potribno-znati/"},
+  yg20:{t:"Юридична Газета: ТПП затвердила зміни до Регламентів МКАС і МАК (2020)",u:"https://yur-gazeta.com/golovna/tpp-ukrayini-zatverdila-zmini-do-reglamentiv-mkas-i-mak-pri-tpp-ukrayini.html"},
+  yg24:{t:"Юридична Газета: зміни до Регламенту МКАС 12.07.2024",u:"https://yur-gazeta.com/publications/practice/mizhnarodniy-arbitrazh-ta-adr/mizhnarodni-arbitrazhi-za-uchasti-ukrayinskih-kompaniy-novi-vikliki-dlya-yuristiv.html"},
+  liga17:{t:"Ліга:Закон: новий Регламент МКАС з 01.01.2018",u:"https://biz.ligazakon.net/news/172836_arbtrazh-pri-torgovo-promislovy-palat-zdysnyuvatimetsya-za-novimi-pravilami"},
+  jurliga18:{t:"ЮРЛІГА: «Надзвичайні» повноваження Голови МКАС (2018)",u:"https://jurliga.ligazakon.net/analitycs/169791_nadzvichayn-povnovazhennya-golovi-mkas-abo-shchos-ne-tak-u-danskm-korolvstv"}
+};
+
+/* ---------- Institutions ---------- */
+Object.assign(S, {
+ "siacRules": {
+  "t": "SIAC: SIAC Rules 2025 (офіційна сторінка)",
+  "u": "https://siac.org.sg/siac-rules-2025"
+ },
+ "lmaaPdf": {
+  "t": "LMAA: Terms 2021, PDF",
+  "u": "https://lmaa.london/wp-content/uploads/2022/11/LMAA-Terms-2021.pdf"
+ },
+ "lciaPdfCopy": {
+  "t": "LCIA Arbitration Rules 2020, копія Aceris Law, PDF",
+  "u": "https://www.acerislaw.com/wp-content/uploads/2022/04/LCIA-Arbitration-Rules-Effective-1-October-2020-A4.pdf"
+ },
+ "hkiacNode": {
+  "t": "HKIAC: 2024 Rules, сторінка з PDF (англ., кит.)",
+  "u": "https://hkiac.org/node/3325"
+ },
+ "lciaGN": {
+  "t": "LCIA: Guidance Note for Parties and Arbitrators",
+  "u": "https://lcia.org/adr-services/guidance-note.aspx"
+ },
+ "sccArbG": {
+  "t": "SCC: Arbitrator's Guidelines",
+  "u": "https://sccarbitrationinstitute.se/en/resource-library/guidelines/arbitrators-guidelines"
+ },
+ "sccGuides": {
+  "t": "SCC: Guidelines (усі настанови SCC)",
+  "u": "https://sccarbitrationinstitute.se/en/resource-library/guidelines/"
+ },
+ "sccAi": {
+  "t": "SCC: Guide to the use of AI in SCC cases (17.10.2024)",
+  "u": "https://sccarbitrationinstitute.se/en/news/the-scc-arbitration-institute-leads-the-way-in-embracing-the-age-of-ai/"
+ },
+ "sccTpPolicy": {
+  "t": "SCC: Policy on disclosure of third parties (2024), PDF",
+  "u": "https://sccarbitrationinstitute.se/wp-content/uploads/2025/12/scc_policy_disclosure_third_parties_2024.pdf"
+ },
+ "icsidFirst": {
+  "t": "ICSID: The First Year of Practice Under the ICSID 2022 Rules, PDF",
+  "u": "https://icsid.worldbank.org/sites/default/files/publications/The_First_Year_of_Practice_Under_the_ICSID.Rules.pdf"
+ },
+ "siacNotes": {
+  "t": "SIAC: new Guidance Notes and Practice Note (20.07.2026)",
+  "u": "https://siac.org.sg/siac-releases-new-guidance-notes-and-practice-note"
+ },
+ "siacPN25": {
+  "t": "SIAC: Practice Note PN-01/25 on cases under the SIAC Rules, копія Aceris Law, PDF",
+  "u": "https://www.acerislaw.com/wp-content/uploads/2025/11/Practice-Note-on-Cases-Administered-under-the-SIAC-Rules-PN-01-25.pdf"
+ },
+ "rtSiacNotes": {
+  "t": "Rajah & Tann: SIAC Issues Guidance Notes, Practice Note (08.2026)",
+  "u": "https://arbitrationasia.rajahtannasia.com/siac-issues-guidance-notes-practice-note-to-improve-efficiency-of-arbitration/"
+ },
+ "gaftaApptG": {
+  "t": "Gafta: Guidelines for Gafta appointment of arbitrators",
+  "u": "https://www.gafta.com/arbitration/guidelines-for-gafta-appointment-of-arbitrators/"
+ },
+ "ciarbGafta": {
+  "t": "CIArb: The essentials of commodities arbitration (J. Waters, K. Honcharenko)",
+  "u": "https://www.ciarb.org/news-listing/the-essentials-of-commodities-arbitration"
+ },
+ "polovets": {
+  "t": "Polovets, GAFTA Arbitration as the Most Appropriate Forum for Disputes Resolution in Grain Trade, 30 Ariz. J. Int'l & Comp. L. 559 (2013)",
+  "u": "https://nationalaglawcenter.org/publication/download/polovets-terry-smith-gafta-arbitration-as-the-most-appropriate-forum-for-disputes-resolution-in-grain-trade-30-arizona-j-international-comparative-l-559-603-2013"
+ },
+ "fosfaCode": {
+  "t": "FOSFA: Code of Practice for Arbitrators (April 2018), PDF",
+  "u": "https://www.fosfa.org/wp-content/uploads/2022/04/The-Code-of-Practice-for-Arbitrators-April-2018.pdf"
+ },
+ "lmaaGuideT": {
+  "t": "LMAA: Guidelines on LMAA Terms 2021, PDF",
+  "u": "https://lmaa.london/wp-content/uploads/2021/04/Guidelines-on-LMAA-Terms-2021.pdf"
+ },
+ "lmaaVirtual": {
+  "t": "LMAA: Guidelines for the Conduct of Virtual and Semi-Virtual Hearings 2021, PDF",
+  "u": "https://lmaa.london/wp-content/uploads/2021/05/Virtual-Hearing-Guidelines-V3.pdf"
+ },
+ "lmaaComm": {
+  "t": "LMAA: Commentary on the LMAA Terms 2021, PDF",
+  "u": "https://lmaa.london/wp-content/uploads/2021/05/COMMENTARY-ON-THE-LMAA-TERMS-2021.pdf"
+ },
+ "egaLmaa": {
+  "t": "EGA Legal: Updated LMAA 2021 Terms (строк рішення 6 тижнів)",
+  "u": "https://egalegal.squarespace.com/articles/updated-london-maritime-arbitrators-associations-lmaa-2021-terms"
+ },
+ "parlLmaa": {
+  "t": "UK Parliament, oral evidence: п. 6 LMAA Terms про місце арбітражу, PDF",
+  "u": "https://committees.parliament.uk/oralevidence/14274/pdf"
+ },
+ "hkiacPN": {
+  "t": "HKIAC: Practice Notes",
+  "u": "https://hkiac.org/node/30"
+ },
+ "hsfHkPN": {
+  "t": "HSF Kramer: HKIAC practice note on multi-party, multi-contract issues (01.2025)",
+  "u": "https://www.hsfkramer.com/notes/arbitration/2025-01/hkiac-publishes-guidance-on-multi-party-multi-contract-issues"
+ },
+ "icacComp": {
+  "t": "МКАС: Рекомендації ICAC, Комплаєнс-політика, PDF",
+  "u": "https://icac.org.ua/wp-content/uploads/Rekomendatsiyi-ICAC_Komplayens-polityka_ua.pdf"
+ },
+ "icacConduct": {
+  "t": "ЮРЛІГА: затверджено Правила поведінки арбітрів МКАС (04.11.2026)",
+  "u": "https://jurliga.ligazakon.net/news/247047_zatverdzheno-pravila-povednki-arbtrv-mkas-pri-tpp-ukrani-z-vimogami-do-vikoristannya-sh"
+ },
+ "icdrClauses": {
+  "t": "ICDR: Guide to Drafting International Dispute Resolution Clauses, PDF",
+  "u": "https://adr.org/sites/default/files/document_repository/ICDR%20Guide%20to%20Drafting%20International%20Dispute%20Resolution%20Clauses%20-%20English.pdf"
+ },
+ "icdrArt21": {
+  "t": "AAA: The 2021 ICDR International Dispute Resolution Procedures (A. Ryan Robertson, A. Crain), PDF",
+  "u": "https://go.adr.org/rs/294-SFS-516/images/ICDR%20Rules%202021%20-%20Amendments%20Article.pdf"
+ },
+ "bkIcc": {
+  "t": "Sweet & Maxwell: Handbook of ICC Arbitration, 5th ed.",
+  "u": "https://sweetandmaxwell.co.uk/Product/Arbitration/Handbook-of-ICC-Arbitration-Commentary-and-Materials/eBook-ProView/42942280"
+ },
+ "bkIcdr": {
+  "t": "Wildy: A Guide to the ICDR International Arbitration Rules (нове видання, ISBN 9780197848012)",
+  "u": "https://www.wildy.com/isbn/9780197848012/a-guide-to-the-icdr-international-arbitration-rules-2nd-ed-hardback-oxford-university-press-ecdd4ee9-acba-47f9-aae6-dc4f5f475e11"
+ },
+ "bkScc": {
+  "t": "Wildy: A Guide to the SCC Arbitration Rules (Kluwer)",
+  "u": "https://www.wildy.com/isbn/9789041140401/a-guide-to-the-scc-arbitration-rules-hardback-kluwer-law-international"
+ },
+ "bkIcsid": {
+  "t": "Cambridge University Press: Schreuer's Commentary on the ICSID Convention, 3rd ed.",
+  "u": "https://www.cambridge.org/core/books/schreuers-commentary-on-the-icsid-convention/25EC81A75F0A0F668A58907470815292"
+ },
+ "bkSiac": {
+  "t": "Mondaq / Dechert: A Guide to the SIAC Arbitration Rules, 2nd ed.",
+  "u": "https://www.mondaq.com/financial-services/674494/a-guide-to-the-siac-arbitration-rules-second-edition"
+ },
+ "bkLcia": {
+  "t": "ASIL: Arbitrating under the 2020 LCIA Rules: A User's Guide",
+  "u": "https://www.asil.org/community/arbitrating-under-2020-lcia-rules-users-guide"
+ },
+ "bkLmaa": {
+  "t": "Routledge: London Maritime Arbitration, 4th ed.",
+  "u": "https://www.routledge.com/London-Maritime-Arbitration/Ambrose-Maxwell-Collett/p/book/9781138845046"
+ },
+ "bkHk": {
+  "t": "HKIAC: публікація A Guide to the HKIAC Arbitration Rules",
+  "u": "https://hkiac.org/node/1968"
+ },
+ "bkHk2": {
+  "t": "Readings: A Guide to the HKIAC Arbitration Rules, 2nd ed. (OUP 2022)",
+  "u": "https://readings.com.au/product/9780198853169/a-guide-to-the-hkiac-arbitration-rules-2e--michael-j-moser-chiann-bao--9780198853169"
+ },
+ "lmaaCommIcp": {
+  "t": "LMAA: Commentary on the Intermediate Claims Procedure 2021, PDF",
+  "u": "https://lmaa.london/wp-content/uploads/2021/05/COMMENTARY-ON-THE-LMAA-INTERMEDIATE-CLAIMS-PROCEDURE-2021.pdf"
+ },
+ "lmaaCommScp": {
+  "t": "LMAA: Commentary on the Small Claims Procedure 2021, PDF",
+  "u": "https://lmaa.london/wp-content/uploads/2021/05/COMMENTARY-ON-THE-LMAA-SMALL-CLAIMS-PROCEDURE.pdf"
+ },
+ "lmaaComms": {
+  "t": "LMAA: Commentaries on the LMAA Terms & Procedures",
+  "u": "https://lmaa.london/commentaries-on-the-lmaa-terms/"
+ },
+ "lmaaAi": {
+  "t": "LMAA: Guidelines on the Use of AI in Arbitration (2025), PDF",
+  "u": "https://lmaa.london/wp-content/uploads/2025/09/Guidelines-on-the-use-of-AI-in-arbitration.pdf"
+ },
+ "lmaaIcpG": {
+  "t": "LMAA: Guidelines on Procedure under the ICP 2021, PDF",
+  "u": "https://lmaa.london/wp-content/uploads/2021/04/Guidelines-on-Procedure-under-the-LMAA-Intermediate-Claims-Procedure-2021.pdf"
+ },
+ "lmaaScpG": {
+  "t": "LMAA: Guidelines on Procedure under the SCP 2021, PDF",
+  "u": "https://lmaa.london/wp-content/uploads/2021/04/Guidelines-on-Procedure-under-the-LMAA-Small-Claims-Procedure-2021.pdf"
+ },
+ "sccPolG": {
+  "t": "SCC: Policies & guides",
+  "u": "https://sccarbitrationinstitute.se/en/resource-library/scc-policies-guides/"
+ }
+});
+
+const STD = [["arb","Кількість арбітрів"],["seat","Місце арбітражу"],["exp","Прискорена процедура"],["ea","Надзвичайний арбітр"],["early","Раннє вирішення"],["time","Строк для рішення"],["scrut","Перевірка рішення інституцією"],["appeal","Оскарження в межах системи"],["tpf","Фінансування третьою стороною"],["file","Подання документів / платформа"]];
+
+const INST = [
+ {
+  "id": "icc",
+  "code": "ICC",
+  "city": "Париж",
+  "region": "Європа",
+  "kind": "com",
+  "name": "Міжнародний арбітражний суд Міжнародної торгової палати",
+  "rules": "ICC Arbitration Rules 2026",
+  "inForce": "01.06.2026",
+  "applies": "До арбітражів, розпочатих 01.06.2026 або пізніше, якщо сторони не погодили ранішу редакцію (ст. 1(2)).",
+  "appliesSrc": "iccRules",
+  "basis": "дата початку арбітражу",
+  "history": [
+   {
+    "ed": "2026",
+    "date": "01.06.2026",
+    "cur": true,
+    "src": "iccCmp",
+    "items": [
+     "Terms of Reference стали необов'язковими; ключовим етапом стала перша конференція (ст. 24), після неї нові вимоги лише з дозволу (ст. 25).",
+     "Запроваджено раннє вирішення явно безпідставних вимог (ст. 30).",
+     "Розширено надзвичайний арбітраж, додано ex parte попередні накази (Додаток IV).",
+     "Поріг EPP піднято до US$4 млн; новий HEAP з рішенням за 3 місяці (ст. 33, Додаток VI).",
+     "Скасовано загальний 6-місячний строк для рішення (ст. 34).",
+     "Прямі обов'язки конфіденційності для арбітрів і секретарів; сторони подають перелік осіб для перевірки конфлікту інтересів (ст. 12(5)).",
+     "Нова Шкала зборів у доларах США для запитів від 01.06.2026."
+    ]
+   },
+   {
+    "ed": "2021",
+    "date": "01.01.2021",
+    "src": "mayerIcc21",
+    "items": [
+     "Поріг EPP піднято з US$2 млн до US$3 млн для угод від 01.01.2021.",
+     "Обов'язок розкривати фінансування третьою стороною.",
+     "Суд ICC у виняткових випадках може призначити всіх членів складу (ст. 12(9))."
+    ]
+   },
+   {
+    "ed": "2017",
+    "date": "01.03.2017",
+    "src": "iccEpp",
+    "items": [
+     "Запроваджено Expedited Procedure Provisions для спорів до US$2 млн."
+    ]
+   },
+   {
+    "ed": "2012",
+    "date": "01.01.2012",
+    "src": "crow12",
+    "items": [
+     "Уперше запроваджено надзвичайного арбітра (ст. 29, Додаток V); нові положення про багатосторонні спори і кілька договорів."
+    ]
+   }
+  ],
+  "clause": {
+   "text": "All disputes arising out of or in connection with the present contract shall be finally settled under the Rules of Arbitration of the International Chamber of Commerce by one or more arbitrators appointed in accordance with the said Rules.",
+   "note": "Рекомендовано додати місце, мову арбітражу і застосовне право. Окремі формулювання для відмови від EPP, для HEAP і для відмови від надзвичайного арбітра є у збірці застережень ICC 2026.",
+   "src": "iccClauses"
+  },
+  "costs": {
+   "filing": "US$5 000 (неповернений; зараховується до авансу позивача); US$6 000, якщо застосовується ПДВ",
+   "filingSrc": "iccCosts",
+   "admin": "Адміністративні витрати і гонорари арбітрів за шкалами залежно від суми спору (Додаток III). Для запитів від 01.06.2026 діють нові шкали в доларах США: нижчі для спорів до US$10 млн, вищі для більших.",
+   "adminSrc": "silkinIcc",
+   "cap": "Для спорів понад US$515 млн фіксовані адмінвитрати US$180 000 (за відтворенням Шкали 2026)",
+   "capSrc": "iccScale",
+   "calc": "iccCalc"
+  },
+  "cms": "ICC Case Connect",
+  "verified": AS_OF,
+  "doc": {
+   "page": "iccRules",
+   "pdf": "iccPdf",
+   "copy": "",
+   "other": [
+    [
+     "Порівняння 2021/2026, PDF",
+     "iccCmp"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Один, якщо сторони не домовились; Суд ICC може визначити, що спір потребує трьох.",
+    "ref": "ст. 13(2)",
+    "s": "iccRules",
+    "chk": false
+   },
+   "seat": {
+    "v": "Якщо сторони не погодили, визначає Суд ICC.",
+    "ref": "ст. 19(1)",
+    "s": "iccRules",
+    "chk": false
+   },
+   "exp": {
+    "v": "Застосовується автоматично до спорів до US$4 млн (угоди від 01.06.2026) або US$3 млн (угоди 01.01.2021–31.05.2026); сторони можуть відмовитися.",
+    "ref": "ст. 32; Додаток V",
+    "s": "iccProc",
+    "chk": false
+   },
+   "ea": {
+    "v": "Так. З 2026 р. можливі попередні накази ex parte; сфера застосування охоплює сторони, щодо яких арбітражна угода «може існувати».",
+    "ref": "ст. 31; Додаток IV, ст. 7",
+    "s": "kluwerIcc",
+    "chk": false
+   },
+   "early": {
+    "v": "Заява про відхилення вимог чи заперечень, які явно безпідставні або явно поза юрисдикцією складу.",
+    "ref": "ст. 30",
+    "s": "iccRules",
+    "chk": false
+   },
+   "time": {
+    "v": "Встановлює Голова Суду ICC у кожній справі; загального 6-місячного строку з 2026 р. немає.",
+    "ref": "ст. 34",
+    "s": "goodwinIcc",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Так, проєкт рішення перевіряє Суд ICC.",
+    "ref": "ст. 37",
+    "s": "iccRules",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Внутрішньої апеляції правила не передбачають.",
+    "ref": "",
+    "s": "iccPdf",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Сторона розкриває особу, з якою має домовленість про фінансування вимог чи заперечень.",
+    "ref": "ст. 12(6)",
+    "s": "iccRules",
+    "chk": false
+   },
+   "file": {
+    "v": "ICC Case Connect.",
+    "ref": "",
+    "s": "jonesIcc",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Terms of Reference",
+    "v": "Більше не обов'язкові; склад арбітражу може їх скласти, якщо вважає доречним.",
+    "ref": "2026",
+    "s": "kluwerIcc",
+    "chk": false
+   },
+   {
+    "l": "Перша конференція з управління справою",
+    "v": "Обов'язкова; після неї нові вимоги можна заявити лише з дозволу складу арбітражу.",
+    "ref": "ст. 24, 25",
+    "s": "goodwinIcc",
+    "chk": false
+   },
+   {
+    "l": "Особливо прискорений арбітраж (HEAP)",
+    "v": "Лише за згодою всіх сторін; один арбітр; позовна заява разом із запитом; рішення протягом 3 місяців після першої конференції.",
+    "ref": "ст. 33; Додаток VI",
+    "s": "kluwerIcc",
+    "chk": false
+   },
+   {
+    "l": "Конфіденційність",
+    "v": "Прямий обов'язок для арбітрів і секретарів складу; загального обов'язку для сторін правила не встановлюють.",
+    "ref": "ст. 12(8), 44(2)",
+    "s": "kluwerIcc",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "Note to Parties and Arbitral Tribunals on the Conduct of the Arbitration (1.06.2026)",
+    "d": "Офіційна настанова ICC до правил 2026: процедура, секретарі складу, розкриття, рішення.",
+    "s": "iccNote"
+   },
+   {
+    "t": "Practice notes, forms and checklists",
+    "d": "Збірка практичних нотаток, форм і чеклістів ICC.",
+    "s": "iccNotes"
+   }
+  ],
+  "commentaries": [
+   {
+    "t": "Порівняльна версія правил 2021 і 2026",
+    "d": "Офіційний документ ICC з виділеними змінами; корисний як постатейний довідник новел.",
+    "s": "iccCmp",
+    "k": "official"
+   },
+   {
+    "t": "T. H. Webster, M. Bühler, Handbook of ICC Arbitration: Commentary and Materials, 5th ed. (Sweet & Maxwell, 2021)",
+    "d": "Постатейний коментар до правил ICC 2021. Редакцію 2026 не охоплює.",
+    "s": "bkIcc",
+    "k": "book"
+   }
+  ],
+  "cNote": "",
+  "gNote": ""
+ },
+ {
+  "id": "icdr",
+  "code": "ICDR",
+  "city": "Нью-Йорк",
+  "region": "Америка",
+  "kind": "com",
+  "name": "Міжнародний центр вирішення спорів (міжнародний підрозділ AAA)",
+  "rules": "ICDR International Arbitration Rules 2021",
+  "inForce": "01.03.2021",
+  "applies": "Застосовується редакція, чинна на дату початку арбітражу, з письмовими змінами сторін (ст. 1(1)).",
+  "appliesSrc": "icdrPdf",
+  "basis": "дата початку арбітражу",
+  "history": [
+   {
+    "ed": "2021",
+    "date": "01.03.2021",
+    "cur": true,
+    "src": "reedIcdr",
+    "items": [
+     "Поріг прискорених процедур піднято з US$250 000 до US$500 000 (ст. 1(4)).",
+     "Нова ст. 23 про раннє вирішення.",
+     "Нова ст. 5 про International Administrative Review Council.",
+     "Дозволено секретаря складу (ст. 17); електронний підпис рішень (ст. 32(4)).",
+     "Публікація рішень за відсутності заперечень протягом 6 місяців (ст. 40(4))."
+    ]
+   },
+   {
+    "ed": "2014",
+    "date": "01.06.2014",
+    "src": "crowIcdr",
+    "items": [
+     "Запроваджено International Expedited Procedures для невеликих вимог.",
+     "Строк рішення: 60 днів після закриття слухання."
+    ]
+   }
+  ],
+  "clause": {
+   "text": "Any controversy or claim arising out of or relating to this contract, or the breach thereof, shall be determined by arbitration administered by the International Centre for Dispute Resolution in accordance with its International Arbitration Rules.",
+   "note": "Текст наведено за вступом до правил ICDR; рекомендовано додати кількість арбітрів, місце і мову арбітражу.",
+   "src": "icdrPdf"
+  },
+  "costs": {
+   "filing": "Initial Filing Fee + Final Fee за сумою вимоги (Standard Fee Schedule): від US$1 450 + US$1 150 (вимоги до US$75 000) до US$13 500 + 0,01% понад US$10 млн та US$19 250 (вимоги від US$10 млн)",
+   "filingSrc": "icdrFees25",
+   "admin": "Альтернатива: Flexible Fee Schedule з трьома платежами. Немонетарні вимоги: US$4 825 + US$4 175. Гонорари арбітрів сплачуються окремо від адміністративних зборів.",
+   "adminSrc": "icdrFees25",
+   "cap": "Заява про надзвичайні заходи: додатково US$3 500",
+   "capSrc": "icdrFees",
+   "calc": "icdrFile"
+  },
+  "cms": "AAA WebFile",
+  "verified": AS_OF,
+  "doc": {
+   "page": "icdrPage",
+   "pdf": "icdrPdf",
+   "copy": "",
+   "other": [
+    [
+     "Fee Schedule 2026, PDF",
+     "icdrFees"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Один, якщо Адміністратор не визначить, що з огляду на розмір і складність справи потрібні три.",
+    "ref": "ст. 12",
+    "s": "akinCmp",
+    "chk": false
+   },
+   "seat": {
+    "v": "Якщо сторони не погодили, Адміністратор визначає його попередньо, а склад остаточно протягом 45 днів після формування.",
+    "ref": "ст. 19(1)",
+    "s": "icdrPdf",
+    "chk": false
+   },
+   "exp": {
+    "v": "International Expedited Procedures застосовуються, якщо жодна вимога чи зустрічна вимога не перевищує US$500 000 (у редакції 2014 було US$250 000).",
+    "ref": "ст. 1(4)",
+    "s": "reedIcdr",
+    "chk": false
+   },
+   "ea": {
+    "v": "Так, до формування складу; додатковий збір US$3 500 (лише за Standard Fee Schedule).",
+    "ref": "ст. 7",
+    "s": "icdrPdf",
+    "chk": false
+   },
+   "early": {
+    "v": "Early disposition: склад може вирішити окремі питання на ранній стадії.",
+    "ref": "ст. 23",
+    "s": "linkIcdr",
+    "chk": false
+   },
+   "time": {
+    "v": "Не пізніше 60 днів після закриття слухання, якщо сторони не домовились інакше.",
+    "ref": "ст. 33(1)",
+    "s": "icdrPdf",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Змістовної перевірки правила не передбачають; проєкт рішення склад передає Адміністратору для направлення сторонам.",
+    "ref": "ст. 33(3)",
+    "s": "icdrPdf",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Внутрішньої апеляції правила не передбачають; International Administrative Review Council переглядає лише адміністративні рішення (див. нижче).",
+    "ref": "",
+    "s": "icdrPdf",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Склад може вимагати розкрити, чи взялася третя особа (фінансувальник, страховик) оплатити витрати сторони.",
+    "ref": "ст. 14(7)(a)",
+    "s": "icdrPdf",
+    "chk": false
+   },
+   "file": {
+    "v": "AAA WebFile (сторони) і Panelist eCenter (арбітри).",
+    "ref": "",
+    "s": "icdrAbout",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Секретар складу",
+    "v": "Прямо дозволений.",
+    "ref": "ст. 17",
+    "s": "reedIcdr",
+    "chk": false
+   },
+   {
+    "l": "Перегляд адміністративних рішень",
+    "v": "International Administrative Review Council розглядає, зокрема, відводи арбітрам.",
+    "ref": "ст. 5",
+    "s": "linkIcdr",
+    "chk": false
+   },
+   {
+    "l": "Публікація рішень",
+    "v": "ICDR може публікувати рішення, якщо сторона письмово не заперечить протягом 6 місяців.",
+    "ref": "ст. 40(4)",
+    "s": "mccIcdr",
+    "chk": false
+   },
+   {
+    "l": "Електронний підпис рішення",
+    "v": "Допускається, якщо закон чи сторони не вимагають фізичного підпису.",
+    "ref": "ст. 32(4)",
+    "s": "linkIcdr",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "A Guide to ICDR Case Management",
+    "d": "Офіційний посібник ICDR про ведення справи.",
+    "s": "icdrGuide"
+   }
+  ],
+  "commentaries": [
+   {
+    "t": "M. F. Gusy, J. M. Hosking, A Guide to the ICDR International Arbitration Rules (Oxford University Press)",
+    "d": "Постатейний коментар. 2-ге видання (2019) охоплює правила 2014; вийшло нове видання (ISBN 9780197848012).",
+    "s": "bkIcdr",
+    "k": "book"
+   },
+   {
+    "t": "A. Ryan Robertson, A. R. Crain, The 2021 ICDR International Dispute Resolution Procedures",
+    "d": "Стаття, опублікована AAA, про зміни 2021 р.",
+    "s": "icdrArt21",
+    "k": "article"
+   }
+  ],
+  "cNote": "",
+  "gNote": ""
+ },
+ {
+  "id": "scc",
+  "code": "SCC",
+  "city": "Стокгольм",
+  "region": "Європа",
+  "kind": "com",
+  "alsoInv": true,
+  "name": "Арбітражний інститут SCC (Стокгольмська торгова палата)",
+  "rules": "SCC Arbitration Rules 2023",
+  "inForce": "01.01.2023",
+  "applies": "Застосовується редакція, чинна на дату початку арбітражу або подання заяви про надзвичайного арбітра (преамбула правил).",
+  "appliesSrc": "sccPdf",
+  "basis": "дата початку арбітражу",
+  "history": [
+   {
+    "ed": "2023",
+    "date": "01.01.2023",
+    "cur": true,
+    "src": "acerisScc",
+    "items": [
+     "Нова назва: SCC Arbitration Institute.",
+     "Підвищено адміністративні збори; гонорари арбітрів не змінено.",
+     "Оновлено також правила прискореного арбітражу, Express Rules і правила медіації."
+    ]
+   },
+   {
+    "ed": "2017",
+    "date": "01.01.2017",
+    "src": "scc2017",
+    "items": [
+     "Запроваджено summary procedure (ст. 39), приєднання (ст. 13), кілька договорів в одному арбітражі, консолідацію (ст. 15), Додаток III для інвестиційних спорів."
+    ]
+   },
+   {
+    "ed": "2010",
+    "date": "01.01.2010",
+    "src": "sccEaNote",
+    "items": [
+     "Додано Додаток II про надзвичайного арбітра."
+    ]
+   }
+  ],
+  "clause": {
+   "text": "Any dispute, controversy or claim arising out of or in connection with this contract, or the breach, termination or invalidity thereof, shall be finally settled by arbitration in accordance with the Arbitration Rules of the SCC Arbitration Institute.\n\nRecommended additions:\nThe seat of arbitration shall be [...].\nThe language of the arbitration shall be [...].\nThis contract shall be governed by the substantive law of [...].",
+   "note": "Окреме застереження є для прискореного арбітражу і комбінованого варіанту.",
+   "src": "sccPage"
+  },
+  "costs": {
+   "filing": "Реєстраційний збір EUR 3 000 (неповернений; частина адміністративного збору)",
+   "filingSrc": "sccFee",
+   "admin": "Адміністративний збір і гонорари арбітрів визначаються за сумою спору згідно з Додатком IV.",
+   "adminSrc": "sccCalc",
+   "cap": "Якщо сума спору перевищує EUR 100 млн, аванс визначає Правління в кожній справі",
+   "capSrc": "sccInv",
+   "calc": "sccCalc"
+  },
+  "cms": "SCC Platform",
+  "verified": AS_OF,
+  "note": "21.02.2025 SCC оголосив поточний перегляд Арбітражних правил і правил прискореного арбітражу; дату нової редакції не оголошено.",
+  "doc": {
+   "page": "sccPage",
+   "pdf": "sccPdf",
+   "copy": "",
+   "other": [
+    [
+     "Правила прискореного арбітражу",
+     "sccExp"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Якщо сторони не домовились, Правління вирішує, один чи три арбітри; у спорах за інвестиційними договорами за замовчуванням три.",
+    "ref": "ст. 16(2); Додаток III, ст. 2(2)",
+    "s": "sccPdf",
+    "chk": false
+   },
+   "seat": {
+    "v": "Якщо сторони не погодили, визначає Правління SCC.",
+    "ref": "ст. 25(1)",
+    "s": "sccPdf",
+    "chk": false
+   },
+   "exp": {
+    "v": "Окремі Rules for Expedited Arbitrations 2023; застосовуються, якщо сторони їх обрали; один арбітр.",
+    "ref": "",
+    "s": "sccExp",
+    "chk": false
+   },
+   "ea": {
+    "v": "Так.",
+    "ref": "Додаток II",
+    "s": "sccPdf",
+    "chk": false
+   },
+   "early": {
+    "v": "Summary procedure: сторона може просити вирішити окремі питання факту чи права у спрощеному порядку.",
+    "ref": "ст. 39",
+    "s": "sccPdf",
+    "chk": false
+   },
+   "time": {
+    "v": "Остаточне рішення не пізніше 6 місяців від передачі справи складу; Правління може продовжити.",
+    "ref": "ст. 43",
+    "s": "sccPdf",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Правила не передбачають; склад надсилає рішення сторонам і SCC.",
+    "ref": "ст. 42(4)",
+    "s": "sccPdf",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Внутрішньої апеляції правила не передбачають.",
+    "ref": "",
+    "s": "sccPdf",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Загального положення про фінансування третьою стороною правила не містять; діє політика SCC щодо розкриття третіх осіб із суттєвим інтересом (оновлена 2024 р.).",
+    "ref": "політика",
+    "s": "sccPolicy",
+    "chk": false
+   },
+   "file": {
+    "v": "SCC Platform; усі арбітражі SCC з вересня 2019 р.",
+    "ref": "",
+    "s": "sccPlat",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Конфіденційність",
+    "v": "SCC, склад арбітражу і адміністративний секретар зберігають конфіденційність арбітражу і рішення, якщо сторони не домовились інакше.",
+    "ref": "ст. 3",
+    "s": "sccPdf",
+    "chk": false
+   },
+   {
+    "l": "Інвестиційні спори",
+    "v": "Окремий додаток для спорів за інвестиційними договорами.",
+    "ref": "Додаток III",
+    "s": "sccPdf",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "SCC Arbitrator's Guidelines",
+    "d": "Офіційна настанова для арбітрів: гонорари, рішення, шаблон рішення.",
+    "s": "sccArbG"
+   },
+   {
+    "t": "SCC Platform Guidelines (ред. 25.06.2026)",
+    "d": "Правила користування SCC Platform для сторін і складу.",
+    "s": "sccPlatG"
+   },
+   {
+    "t": "Guide to the use of AI in cases administered under the SCC Rules (2024)",
+    "d": "Настанова SCC щодо використання ШІ.",
+    "s": "sccAi"
+   },
+   {
+    "t": "Policy on disclosure of third parties (2024)",
+    "d": "Політика SCC щодо розкриття третіх осіб.",
+    "s": "sccTpPolicy"
+   },
+   {
+    "t": "Practice note: Emergency Arbitrator Decisions 2015-2016",
+    "d": "Огляд рішень надзвичайних арбітрів SCC.",
+    "s": "sccEaNote"
+   },
+   {
+    "t": "SCC policies & guides",
+    "d": "Офіційні політики і тематичні гіди SCC (адміністративні секретарі, надзвичайний арбітр в інвестиційних спорах тощо).",
+    "s": "sccPolG"
+   }
+  ],
+  "commentaries": [
+   {
+    "t": "J. Ragnwaldh, F. Andersson, C. E. Salinas Quero, A Guide to the SCC Arbitration Rules (Kluwer, 2019)",
+    "d": "Постатейний коментар до правил 2017. Редакцію 2023 не охоплює.",
+    "s": "bkScc",
+    "k": "book"
+   }
+  ],
+  "cNote": "",
+  "gNote": ""
+ },
+ {
+  "id": "icsid",
+  "code": "ICSID",
+  "city": "Вашингтон",
+  "region": "Америка",
+  "kind": "inv",
+  "name": "Міжнародний центр з врегулювання інвестиційних спорів (Група Світового банку)",
+  "rules": "ICSID Arbitration Rules 2022",
+  "inForce": "01.07.2022",
+  "applies": "У конвенційному арбітражі застосовуються правила, чинні на дату згоди сторін на арбітраж, якщо сторони не погодили інше (ст. 44 Конвенції ICSID).",
+  "appliesSrc": "icsidConv",
+  "basis": "дата згоди на арбітраж",
+  "history": [
+   {
+    "ed": "2022",
+    "date": "01.07.2022",
+    "cur": true,
+    "src": "clearyIcsid",
+    "items": [
+     "Новий прискорений арбітраж за згодою сторін (Розділ XII, Правила 75–86).",
+     "Обов'язкове розкриття фінансування третьою стороною (Правило 14).",
+     "Строки для рішень (Правило 58) і для відводів (Правило 22).",
+     "Розширено процедуру за Правилом 41; строк заперечення 45 днів після формування складу.",
+     "Прозорість і публікація (Розділ X); забезпечення витрат (Правило 53)."
+    ]
+   },
+   {
+    "ed": "2006",
+    "date": "",
+    "src": "djIcsid",
+    "items": [
+     "Запроваджено заперечення про явну відсутність правових підстав (тоді Правило 41(5), строк 30 днів)."
+    ]
+   },
+   {
+    "ed": "2003, 1984",
+    "date": "",
+    "src": "icsidPub",
+    "items": [
+     "Попередні редакції доступні на сайті ICSID."
+    ]
+   }
+  ],
+  "clause": {
+   "text": null,
+   "note": "У червні 2026 р. ICSID видав оновлений набір Model Clauses for Contracts. Текст застережень міститься в публікації ICSID Model Arbitration Clauses, на яку веде сторінка за посиланням.",
+   "src": "icsidCla"
+  },
+  "costs": {
+   "filing": "Lodging fee US$25 000 (неповернений)",
+   "filingSrc": "icsidUnc",
+   "admin": "Адміністративний збір US$52 000 при реєстрації і щороку (з 01.07.2023). Гонорари арбітрів погодинні, у межах Schedule of Fees і Memorandum on Fees and Expenses.",
+   "adminSrc": "icsidFee23",
+   "cap": "UNCITRAL-арбітраж під адмініструванням ICSID: без lodging fee; US$26 000 на сторону на рік",
+   "capSrc": "icsidUncReg",
+   "calc": "icsidCost"
+  },
+  "cms": "електронне подання; Box",
+  "verified": AS_OF,
+  "doc": {
+   "page": "icsidPub",
+   "pdf": "icsidConv",
+   "copy": "Офіційний PDF (англ., франц., ісп.) завантажується зі сторінки ICSID; тут дано копію того самого видання ICSID/15/Rev. 3 (липень 2022).",
+   "other": [
+    [
+     "Правила 2022: ресурси",
+     "icsidRes"
+    ],
+    [
+     "Огляд процедури",
+     "icsidOver"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Якщо сторони не домовились, три: по одному від кожної сторони і голова за згодою сторін.",
+    "ref": "ст. 37(2)(b) Конвенції",
+    "s": "icsidConv",
+    "chk": false
+   },
+   "seat": {
+    "v": "У місці перебування Центру, якщо сторони не погодили інше.",
+    "ref": "ст. 62, 63 Конвенції",
+    "s": "icsidConv",
+    "chk": false
+   },
+   "exp": {
+    "v": "Лише за прямою згодою сторін.",
+    "ref": "Розділ XII, Правила 75–86",
+    "s": "icsidExp",
+    "chk": false
+   },
+   "ea": {
+    "v": "Не передбачено. Склад рекомендує тимчасові заходи; якщо заяву подано до його формування, Генеральний секретар встановлює строки для подань.",
+    "ref": "ст. 47 Конвенції; Правило 47",
+    "s": "icsidConv",
+    "chk": false
+   },
+   "early": {
+    "v": "Заперечення не пізніше 45 днів після формування складу; рішення протягом 60 днів.",
+    "ref": "Правило 41",
+    "s": "icsidTime",
+    "chk": false
+   },
+   "time": {
+    "v": "По суті: 240 днів після останнього подання; щодо юрисдикції: 180 днів; за Правилом 41: 60 днів.",
+    "ref": "Правило 58",
+    "s": "icsidTime",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Змістовної перевірки рішення Центром правила не передбачають.",
+    "ref": "",
+    "s": "icsidConv",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Апеляції немає; лише анулювання ad hoc комітетом з трьох осіб з обмежених підстав.",
+    "ref": "ст. 52, 53 Конвенції",
+    "s": "icsidConv",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Повідомлення про фінансування під час реєстрації або одразу після укладення угоди.",
+    "ref": "Правило 14",
+    "s": "icsidTime",
+    "chk": false
+   },
+   "file": {
+    "v": "Електронне подання за замовчуванням; файлообмінна платформа Box.",
+    "ref": "",
+    "s": "icsidEfile",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Публікація",
+    "v": "Окремий розділ про публікацію рішень, доступ до проваджень і подання сторін, що не є учасниками спору.",
+    "ref": "Розділ X, Правила 62–68",
+    "s": "braceIcsid",
+    "chk": false
+   },
+   {
+    "l": "Забезпечення витрат",
+    "v": "Прямо передбачено.",
+    "ref": "Правило 53",
+    "s": "dlaIcsid",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "Time Limits (2022 Rules)",
+    "d": "Офіційна таблиця строків ICSID.",
+    "s": "icsidTime"
+   },
+   {
+    "t": "Expedited Arbitration (2022 Rules)",
+    "d": "Офіційний опис прискореного арбітражу.",
+    "s": "icsidExp"
+   },
+   {
+    "t": "Comparing ICSID and UNCITRAL-Administered Arbitration (06.2025)",
+    "d": "Офіційне порівняння процедур.",
+    "s": "icsidUnc"
+   },
+   {
+    "t": "The First Year of Practice Under the ICSID 2022 Rules",
+    "d": "Офіційний огляд практики першого року дії правил 2022.",
+    "s": "icsidFirst"
+   }
+  ],
+  "commentaries": [
+   {
+    "t": "S. W. Schill (ed.), Schreuer's Commentary on the ICSID Convention, 3rd ed. (Cambridge University Press, 2022)",
+    "d": "Постатейний коментар до Конвенції ICSID з урахуванням правил 2022.",
+    "s": "bkIcsid",
+    "k": "book"
+   }
+  ],
+  "cNote": "",
+  "gNote": ""
+ },
+ {
+  "id": "siac",
+  "code": "SIAC",
+  "city": "Сінгапур",
+  "region": "Азія",
+  "kind": "com",
+  "name": "Сінгапурський міжнародний арбітражний центр",
+  "rules": "SIAC Rules 2025 (7-ма редакція)",
+  "inForce": "01.01.2025",
+  "applies": "До арбітражів, розпочатих 01.01.2025 або пізніше, якщо сторони не погодили інше; контракти з прямим посиланням на редакцію 2016 р. зберігають її.",
+  "appliesSrc": "siacRulesPdf",
+  "basis": "дата початку арбітражу",
+  "history": [
+   {
+    "ed": "2025",
+    "date": "01.01.2025",
+    "cur": true,
+    "src": "covSiac",
+    "items": [
+     "Нова спрощена процедура до S$1 млн (Правило 13).",
+     "Поріг прискореної процедури піднято до S$10 млн (Правило 14).",
+     "Попереднє визначення (Правило 46), координовані провадження (Правило 17).",
+     "Надзвичайний арбітр до подання повідомлення про арбітраж; protective preliminary orders.",
+     "Розкриття фінансування третьою стороною (Правило 38); збір за відвід арбітра (Правило 27).",
+     "Інтеграція SIAC Gateway; нова Schedule of Fees."
+    ]
+   },
+   {
+    "ed": "2016",
+    "date": "01.08.2016",
+    "src": "squireSiac",
+    "items": [
+     "6-та редакція; серед новел раннє відхилення вимог (early dismissal)."
+    ]
+   },
+   {
+    "ed": "До 2016",
+    "date": "",
+    "src": "siacHome",
+    "items": [
+     "Попередні редакції (1–5) доступні через сайт SIAC."
+    ]
+   }
+  ],
+  "clause": {
+   "text": "Any dispute arising out of or in connection with this contract, including any question regarding its existence, validity or termination, shall be referred to and finally resolved by arbitration administered by the Singapore International Arbitration Centre (\"SIAC\") in accordance with the Arbitration Rules of the Singapore International Arbitration Centre (\"SIAC Rules\") for the time being in force, which rules are deemed to be incorporated by reference in this clause.\n\nThe seat of the arbitration shall be [Singapore].\nThe Tribunal shall consist of _________ arbitrator(s).\nThe language of the arbitration shall be ________________.\nThe law governing this arbitration agreement shall be _________.",
+   "note": "SIAC також пропонує застереження для протоколу Arb-Med-Arb і для спрощеної процедури.",
+   "src": "siacCla"
+  },
+  "costs": {
+   "filing": "S$3 000 для іноземних сторін; S$3 270 для сінгапурських (з GST)",
+   "filingSrc": "mondaqSiac",
+   "admin": "Адміністративний збір за сумою спору: від S$5 000 (до S$100 000) до S$150 000 (понад S$1 млрд). У спрощеній процедурі мінімум S$2 500, гонорари і збори обмежені 50% максимуму.",
+   "adminSrc": "acerisSiacFee",
+   "cap": "Відвід арбітра: S$10 000 для іноземних сторін",
+   "capSrc": "covSiac",
+   "calc": "siacFees"
+  },
+  "cms": "SIAC Gateway",
+  "verified": AS_OF,
+  "doc": {
+   "page": "siacRules",
+   "pdf": "siacRulesPdf",
+   "copy": "Офіційний текст розміщено на сторінці SIAC; тут дано копію 7-ї редакції (1 січня 2025) для прямого відкриття.",
+   "other": [
+    [
+     "Офіційний сайт",
+     "siacHome"
+    ],
+    [
+     "Основні новели 2025, PDF",
+     "siacHi"
+    ],
+    [
+     "Schedule of Fees 2025",
+     "siacFees"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Один, якщо Реєстратор не визначить, що потрібні три.",
+    "ref": "Правило 19",
+    "s": "covSiac",
+    "chk": false
+   },
+   "seat": {
+    "v": "Якщо сторони не погодили, визначає склад арбітражу.",
+    "ref": "Правило 36.1",
+    "s": "siacRulesPdf",
+    "chk": false
+   },
+   "exp": {
+    "v": "Streamlined Procedure: за згодою сторін або якщо сума спору не перевищує S$1 млн, рішення протягом 3 місяців. Expedited Procedure: понад S$1 млн до S$10 млн, рішення протягом 6 місяців.",
+    "ref": "Правила 13, 14; Додатки 2, 3",
+    "s": "covSiac",
+    "chk": false
+   },
+   "ea": {
+    "v": "Можна звернутися до подання повідомлення про арбітраж (його слід подати протягом 7 днів); protective preliminary order вирішується протягом 24 годин.",
+    "ref": "Правило 12.1; Додаток 1",
+    "s": "covSiac",
+    "chk": false
+   },
+   "early": {
+    "v": "Early dismissal: заява про відхилення вимоги чи заперечення; рішення протягом 45 днів від подання заяви, якщо Реєстратор не продовжить строк.",
+    "ref": "Правило 47",
+    "s": "siacRulesPdf",
+    "chk": false
+   },
+   "time": {
+    "v": "Склад подає проєкт рішення до Секретаріату SIAC не пізніше 90 днів після останнього подання, якщо Реєстратор не визначить інше.",
+    "ref": "Правило 53.2",
+    "s": "siacRulesPdf",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Так: рішення не видається, доки Реєстратор не затвердить його форму.",
+    "ref": "Правило 53",
+    "s": "siacRulesPdf",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Внутрішньої апеляції правила не передбачають; рішення Суду SIAC щодо відводу остаточне.",
+    "ref": "Правило 28.5",
+    "s": "siacRulesPdf",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Обов'язкове розкриття угоди і даних фінансувальника.",
+    "ref": "Правило 38",
+    "s": "covSiac",
+    "chk": false
+   },
+   "file": {
+    "v": "SIAC Gateway, інтегрована в правила 2025 р.",
+    "ref": "",
+    "s": "rtSiac",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Попереднє визначення",
+    "v": "Остаточне вирішення окремого питання; рішення протягом 90 днів від заяви.",
+    "ref": "Правило 46",
+    "s": "covSiac",
+    "chk": false
+   },
+   {
+    "l": "Координовані провадження",
+    "v": "Один склад у кількох арбітражах зі спільним питанням може вести їх одночасно або послідовно.",
+    "ref": "Правило 17",
+    "s": "covSiac",
+    "chk": false
+   },
+   {
+    "l": "Відвід арбітра",
+    "v": "Протягом 15 днів; збір S$10 000 для іноземних сторін.",
+    "ref": "Правило 27",
+    "s": "covSiac",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "Guidance Notes GN-01/26, GN-02/26 і Practice Note PN-01/26 (20.07.2026)",
+    "d": "Ліміти обсягу подань і запитів на документи; рішення у стислій формі; справи за правилами ЮНСІТРАЛ.",
+    "s": "siacNotes"
+   },
+   {
+    "t": "Practice Note PN-01/25 on Cases Administered under the SIAC Rules (1.01.2025)",
+    "d": "Практична нотатка до правил 2025: адміністрування, призначення арбітрів (копія).",
+    "s": "siacPN25"
+   },
+   {
+    "t": "Highlights of the SIAC Rules 2025",
+    "d": "Офіційний огляд новел правил 2025.",
+    "s": "siacHi"
+   }
+  ],
+  "commentaries": [
+   {
+    "t": "J. Choong, M. Mangan, N. Lingard, A Guide to the SIAC Arbitration Rules, 2nd ed. (Oxford University Press, 2018)",
+    "d": "Постатейний коментар до правил 2016. Редакцію 2025 не охоплює.",
+    "s": "bkSiac",
+    "k": "book"
+   }
+  ],
+  "cNote": "",
+  "gNote": ""
+ },
+ {
+  "id": "gafta",
+  "code": "GAFTA",
+  "city": "Лондон",
+  "region": "Європа",
+  "kind": "cmd",
+  "name": "Асоціація торгівлі зерном і кормами (Gafta)",
+  "rules": "Arbitration Rules No. 125 (липень 2026)",
+  "inForce": "01.07.2026",
+  "applies": "До контрактів, укладених 01.07.2026 або пізніше. Для ранніх контрактів діє редакція, чинна на дату контракту.",
+  "appliesSrc": "gafta125",
+  "basis": "дата контракту",
+  "history": [
+   {
+    "ed": "07.2026",
+    "date": "01.07.2026",
+    "cur": true,
+    "src": "gafta125",
+    "items": [
+     "Нові редакції Rules No. 125 і No. 126 для контрактів від 01.07.2026.",
+     "У тексті 2026 р. немає правил про зразки (Samples) і про арбітраж за Rye Terms, які були в редакції 2016 р.; Interlegal пов'язує їх вилучення саме з редакцією 2026 р."
+    ]
+   },
+   {
+    "ed": "10.2025",
+    "date": "01.10.2025",
+    "src": "gaftaGc25",
+    "items": [
+     "Правило 4.4: подання електронною поштою, паперові копії на запит.",
+     "Rules 126, Правило 4.1: скорочено строк сплати депозиту.",
+     "Назву «GAFTA» змінено на «Gafta» в усіх правилах і контрактах."
+    ]
+   },
+   {
+    "ed": "09.2023",
+    "date": "01.09.2023",
+    "src": "gaftaKyiv23",
+    "items": [
+     "Преамбула: спори передаються виключно до арбітражу Gafta, лише Gafta адмініструє такі арбітражі.",
+     "Правило 1.2: виправлено технічну помилку щодо місця арбітражу."
+    ]
+   },
+   {
+    "ed": "03.2022",
+    "date": "01.03.2022",
+    "src": "lexisGafta",
+    "check": true,
+    "items": [
+     "Редакція для контрактів від 01.03.2022; зміст змін не верифіковано."
+    ]
+   },
+   {
+    "ed": "09.2018",
+    "date": "01.09.2018",
+    "src": "reed2018",
+    "items": [
+     "Вилучено Правило 2.3 зі спеціальним 60-денним строком для вимог про amounts payable."
+    ]
+   },
+   {
+    "ed": "09.2016",
+    "date": "01.09.2016",
+    "src": "reed2016",
+    "items": [
+     "Нова редакція; змінено, зокрема, строки звернення щодо спорів про якість і стан товару."
+    ]
+   },
+   {
+    "ed": "06.2014",
+    "date": "01.06.2014",
+    "src": "reed2016",
+    "items": [
+     "Попередня редакція."
+    ]
+   }
+  ],
+  "clause": {
+   "text": null,
+   "note": "Окремого модельного застереження для нестандартних контрактів на сайті Gafta не знайдено. Арбітражна клаузула міститься в кожній стандартній формі Gafta і відсилає до Rules No. 125 у редакції, чинній на дату контракту. Точне формулювання беріть із відповідної форми.",
+   "src": "gaftaArb"
+  },
+  "costs": {
+   "filing": "Перший рівень (вимоги з 01.10.2026): Association fee £1 950 + £350 (кур'єр, приміщення, друк); збір для нечленів £1 900 з кожного",
+   "filingSrc": "gaftaArb",
+   "admin": "Депозит: колегія з трьох £16 000 / £18 500 / £20 000; одноосібний £13 500 / £15 000 / £16 500 (обидві сторони члени / одна не член / обидві не члени). Апеляція: £4 500 + £500 друк, депозит £25 000, Board of Appeal £225 за годину (апеляції з 13.01.2026). Rules 126: Association fee £1 250.",
+   "adminSrc": "gaftaArb",
+   "cap": "Гонорари арбітрів за 126 без верхньої межі",
+   "capSrc": "gaftaArb",
+   "calc": "gaftaArb"
+  },
+  "cms": "e-mail (Правило 4.4)",
+  "verified": AS_OF,
+  "doc": {
+   "page": "gaftaArb",
+   "pdf": "gafta125",
+   "copy": "",
+   "other": [
+    [
+     "Rules No. 126, PDF",
+     "gafta126"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Три арбітри за замовчуванням; один, якщо сторони погодять. Відповідач має 9 днів, щоб погодитись або призначити арбітра.",
+    "ref": "Правило 3",
+    "s": "gafta125",
+    "chk": false
+   },
+   "seat": {
+    "v": "Англія (s. 3 Arbitration Act 1996).",
+    "ref": "Правило 1.2",
+    "s": "gafta125",
+    "chk": false
+   },
+   "exp": {
+    "v": "Rules No. 126: один арбітр, без апеляції; сторони можуть перейти на 126 навіть за контрактом із посиланням на 125.",
+    "ref": "Rules No. 126",
+    "s": "gaftaFaq",
+    "chk": false
+   },
+   "ea": {
+    "v": "Механізму надзвичайного арбітра немає. Gafta може на заяву призначити арбітра, якщо потрібні проміжні чи тимчасові рішення.",
+    "ref": "Правила 3.1(c), 3.2(d), 3.3",
+    "s": "gafta125",
+    "chk": false
+   },
+   "early": {
+    "v": "Окремої процедури раннього вирішення правила не містять; склад може вирішити питання власної юрисдикції.",
+    "ref": "Правило 6.1(a)",
+    "s": "gafta125",
+    "chk": false
+   },
+   "time": {
+    "v": "Строку для рішення правила не встановлюють; склад відповідає за швидкий рух справи, про затримку можна повідомити Gafta.",
+    "ref": "Правило 4.6",
+    "s": "gafta125",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Змістовної перевірки немає. Склад подає підписане рішення до Gafta, яка повідомляє сторони, видає рішення після сплати зборів і датує його.",
+    "ref": "Правило 7.3",
+    "s": "gafta125",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Повідомлення і депозит до 12:00 на 30-й день після рішення. Board of Appeal: 3 члени (рішення одноосібне) або 5 (рішення колегії).",
+    "ref": "Правила 8.1(a), 9.1",
+    "s": "gafta125",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Положення про фінансування третьою стороною правила не містять.",
+    "ref": "",
+    "s": "gafta125",
+    "chk": false
+   },
+   "file": {
+    "v": "Електронною поштою; паперові копії лише на запит (з 01.10.2025).",
+    "ref": "Правило 4.4",
+    "s": "gaftaGc25",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Система",
+    "v": "Дворівнева: перший рівень і апеляція до Board of Appeal.",
+    "ref": "",
+    "s": "gaftaArb",
+    "chk": false
+   },
+   {
+    "l": "Строк звернення",
+    "v": "Один рік; початок строку залежить від умов поставки (CIF/C&F: кінець періоду відвантаження або розвантаження; FOB: останній коносамент або кінець періоду подачі судна).",
+    "ref": "Правило 2.1",
+    "s": "gafta125",
+    "chk": false
+   },
+   {
+    "l": "Ланцюгові арбітражі",
+    "v": "Один арбітраж між першим продавцем і останнім покупцем за згодою всіх; або спільні слухання з окремими рішеннями.",
+    "ref": "Правило 5",
+    "s": "gafta125",
+    "chk": false
+   },
+   {
+    "l": "Невиконання рішень",
+    "v": "Повідомлення членам про сторону, що не виконала рішення або не сплатила витрати.",
+    "ref": "Правило 22",
+    "s": "gafta125",
+    "chk": false
+   },
+   {
+    "l": "Середня тривалість (2024/25)",
+    "v": "125: 7 місяців; апеляція: 12; 126: 5.",
+    "ref": "",
+    "s": "gaftaStats",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "Arbitration FAQ",
+    "d": "Офіційні відповіді Gafta про правила 125 і 126.",
+    "s": "gaftaFaq"
+   },
+   {
+    "t": "Guidelines for Gafta appointment of arbitrators",
+    "d": "Офіційні настанови Gafta щодо призначення арбітрів.",
+    "s": "gaftaApptG"
+   }
+  ],
+  "commentaries": [
+   {
+    "t": "J. Waters, K. Honcharenko, The essentials of commodities arbitration (CIArb)",
+    "d": "Стаття генерального юрисконсульта Gafta про арбітраж за Правилами 125.",
+    "s": "ciarbGafta",
+    "k": "article"
+   },
+   {
+    "t": "Polovets, GAFTA Arbitration as the Most Appropriate Forum for Disputes Resolution in Grain Trade, 30 Ariz. J. Int'l & Comp. L. 559 (2013)",
+    "d": "Наукова стаття про Правила 125 у тодішній редакції.",
+    "s": "polovets",
+    "k": "article"
+   }
+  ],
+  "cNote": "Книжкового постатейного коментаря до Правил Gafta 125 не знайдено.",
+  "gNote": ""
+ },
+ {
+  "id": "fosfa",
+  "code": "FOSFA",
+  "city": "Лондон",
+  "region": "Європа",
+  "kind": "cmd",
+  "name": "Федерація асоціацій олій, насіння і жирів (FOSFA International)",
+  "rules": "Rules of Arbitration and Appeal (1 April 2026)",
+  "inForce": "01.04.2026",
+  "applies": "Діють правила, чинні на дату укладення контракту.",
+  "appliesSrc": "fosfaGuide24",
+  "basis": "дата контракту",
+  "history": [
+   {
+    "ed": "2026",
+    "date": "01.04.2026",
+    "cur": true,
+    "src": "aw87",
+    "items": [
+     "Правило 3: уточнено порядок річного продовження вимоги.",
+     "Правила 4 і 9: подання англійською або з перекладом.",
+     "Відповідні зміни до Small Claims Single Tier Rules і Guide."
+    ]
+   },
+   {
+    "ed": "2025",
+    "date": "01.04.2025",
+    "src": "fosfaList",
+    "check": true,
+    "items": [
+     "Редакція 1 April 2025; зміст змін не верифіковано."
+    ]
+   },
+   {
+    "ed": "2024",
+    "date": "01.04.2024",
+    "src": "aw71",
+    "items": [
+     "Апеляція: відповідач подає стислу позицію до слухання; апелянт має право відповісти на зустрічну апеляцію.",
+     "Спільна збірка документів за 21 день до слухання."
+    ]
+   },
+   {
+    "ed": "2021",
+    "date": "01.04.2021",
+    "src": "fosfa2021",
+    "items": [
+     "У редакції 2021 р.: вимоги щодо якості і стану протягом 90 днів, інші вимоги протягом одного року.",
+     "У редакції 2012 р. було 21 день від розвантаження (або 14 днів від сертифіката аналізу) і 120 днів для інших вимог; у якій саме з проміжних редакцій змінено строки, не звірено."
+    ]
+   }
+  ],
+  "clause": {
+   "text": null,
+   "note": "Арбітражне застереження міститься у стандартних контрактах FOSFA і відсилає до Rules of Arbitration and Appeal. Точне формулювання беріть із відповідної форми контракту.",
+   "src": "fosfaRules"
+  },
+  "costs": {
+   "filing": "Арбітражний депозит £10 000; призначення арбітра FOSFA: £125 (члени) / £250 (нечлени)",
+   "filingSrc": "fosfaFees",
+   "admin": "Збори FOSFA першого рівня: £825 за рішення (знижка £250, якщо обидві сторони члени; надбавка £825 за кожного нечлена); оформлення рішення £350; мінімум £300. Апеляція: депозит £15 000, збір £2 250. Гонорари арбітрів і Board окремо.",
+   "adminSrc": "fosfaFees",
+   "cap": "Small Claims Single Tier: депозит £2 750, збір £250, гонорар арбітра до £1 000",
+   "capSrc": "fosfaFees",
+   "calc": "fosfaFees",
+   "feesNoDate": true
+  },
+  "cms": "e-mail (Правило 4)",
+  "verified": AS_OF,
+  "doc": {
+   "page": "fosfaRules",
+   "pdf": "fosfaPdf",
+   "copy": "",
+   "other": [
+    [
+     "Guide to Arbitration and Appeals",
+     "fosfaGuide"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Кожна сторона призначає арбітра або сторони погоджують одноосібного; FOSFA призначає третього, він головує.",
+    "ref": "Правило 2",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   "seat": {
+    "v": "Англія; арбітраж у Лондоні за Arbitration Act 1996, якщо не погоджено інше місце.",
+    "ref": "Преамбула",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   "exp": {
+    "v": "У Rules of Arbitration and Appeal окремої прискореної процедури немає; для малих спорів FOSFA має окремі Small Claims Single Tier Rules of Arbitration.",
+    "ref": "",
+    "s": "fosfaList",
+    "chk": false
+   },
+   "ea": {
+    "v": "Правилами не передбачено.",
+    "ref": "",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   "early": {
+    "v": "Окремої процедури раннього вирішення правила не містять; можливе попереднє рішення щодо юрисдикції.",
+    "ref": "Правило 5(b)(i)",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   "time": {
+    "v": "Строку для рішення правила не встановлюють; у разі затримки FOSFA може вимагати пояснень протягом 7 днів.",
+    "ref": "Правило 4(h)",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Перевірки не передбачено. Арбітри підписують і подають рішення, FOSFA датує його і надсилає сторонам після сплати зборів.",
+    "ref": "Правило 6(b)",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Повідомлення до 12:00 (Лондон) 28-го дня після дати рішення; Board of Appeal з 5 членів.",
+    "ref": "Правила 7, 8",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Положення про фінансування третьою стороною правила не містять.",
+    "ref": "",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   "file": {
+    "v": "Подання і докази надсилаються e-mail арбітрам з копією іншій стороні і FOSFA; паперові копії на запит. Онлайн-платформи правила не згадують.",
+    "ref": "Правило 4",
+    "s": "fosfaPdf",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Система",
+    "v": "Дворівнева: арбітраж і апеляція; окремо одноярусні правила для малих спорів і правила для спорів про брокерську комісію.",
+    "ref": "",
+    "s": "fosfaRules",
+    "chk": false
+   },
+   {
+    "l": "Строк звернення",
+    "v": "Якість або стан: 90 днів від завершення розвантаження (CIF, C&F) або поставки (FOB, ex-tank тощо). Інші вимоги: як правило, один рік.",
+    "ref": "Правило 1",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   {
+    "l": "Втрата вимоги",
+    "v": "Вимога втрачає силу через рік без подань, якщо її не продовжено повідомленням; редакція 2026 р. уточнила порядок продовження.",
+    "ref": "Правило 3",
+    "s": "aw87",
+    "chk": false
+   },
+   {
+    "l": "Мова",
+    "v": "Усі письмові й усні подання англійською або з перекладом англійською (з 2026 р.).",
+    "ref": "Правила 4, 9",
+    "s": "fosfaPdf",
+    "chk": false
+   },
+   {
+    "l": "Звернення до суду",
+    "v": "Правила не містять положення типу Scott v Avery і не обмежують звернення до суду за проміжними заходами; передбачено лише виключне передання спорів до арбітражу в Лондоні. За коментарем Fortior Law, такі обмеження містить арбітражне застереження в самих контрактах FOSFA, тож перевіряйте текст контракту.",
+    "ref": "Преамбула",
+    "s": "fosfaPdf",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "The Guide to Arbitration and Appeals",
+    "d": "Офіційний посібник FOSFA для сторін.",
+    "s": "fosfaGuide24"
+   },
+   {
+    "t": "Code of Practice for Arbitrators (April 2018)",
+    "d": "Кодекс практики для арбітрів FOSFA.",
+    "s": "fosfaCode"
+   }
+  ],
+  "commentaries": [],
+  "cNote": "Коментаря до Rules of Arbitration and Appeal FOSFA (книги чи офіційного постатейного коментаря) не знайдено.",
+  "gNote": ""
+ },
+ {
+  "id": "lcia",
+  "code": "LCIA",
+  "city": "Лондон",
+  "region": "Європа",
+  "kind": "com",
+  "name": "Лондонський міжнародний арбітражний суд",
+  "rules": "LCIA Arbitration Rules 2020",
+  "inForce": "01.10.2020",
+  "applies": "До арбітражів, розпочатих 01.10.2020 або пізніше, якщо сторони не домовились інакше.",
+  "appliesSrc": "wcLcia",
+  "basis": "дата початку арбітражу",
+  "history": [
+   {
+    "ed": "2020",
+    "date": "01.10.2020",
+    "cur": true,
+    "src": "kluwerLcia",
+    "items": [
+     "Пряме право на раннє вирішення (ст. 22.1(viii)).",
+     "Розширено консолідацію і одночасне ведення арбітражів (ст. 22A); складений запит щодо кількох арбітражів.",
+     "Строк призначення складу скорочено до 28 днів (ст. 5.6); 3-місячний орієнтир для рішення (ст. 15.10).",
+     "Електронні комунікації за замовчуванням, віртуальні слухання, електронний підпис рішень."
+    ]
+   },
+   {
+    "ed": "2014",
+    "date": "01.10.2014",
+    "src": "kluwerLcia",
+    "items": [
+     "Попередня редакція, яку замінили правила 2020 р."
+    ]
+   }
+  ],
+  "clause": {
+   "text": "Any dispute arising out of or in connection with this contract, including any question regarding its existence, validity or termination, shall be referred to and finally resolved by arbitration under the LCIA Rules, which Rules are deemed to be incorporated by reference into this clause.\n\nThe number of arbitrators shall be [one/three].\nThe seat, or legal place, of arbitration shall be [City and/or Country].\nThe language to be used in the arbitral proceedings shall be [ ].\nThe governing law of the contract [is/shall be] the substantive law of [ ].",
+   "note": "Окреме формулювання LCIA рекомендує для вже наявних спорів.",
+   "src": "lciaCla"
+  },
+  "costs": {
+   "filing": "Реєстраційний збір £1 950 (неповернений)",
+   "filingSrc": "lciaCosts",
+   "admin": "Без шкали за сумою спору: секретаріат LCIA погодинно (£190–300) плюс 5% гонорарів арбітрів; ставки арбітрів зазвичай £250–650 за годину.",
+   "adminSrc": "linkLciaCost",
+   "cap": "Надзвичайний арбітр: заява £10 000, гонорар £25 000",
+   "capSrc": "reedLcia",
+   "calc": "lciaCosts"
+  },
+  "cms": "електронна система подання LCIA (ст. 4.1)",
+  "verified": AS_OF,
+  "note": "11.03–11.05.2026 LCIA провів консультацію щодо нової редакції правил, зокрема для узгодження з Arbitration Act 2025; дату нової редакції не оголошено.",
+  "doc": {
+   "page": "lciaRules",
+   "pdf": "lciaPdfCopy",
+   "copy": "Офіційна сторінка LCIA містить повний текст і кнопку Download PDF; тут дано копію PDF для прямого відкриття.",
+   "other": [
+    [
+     "Schedule of Costs 2023",
+     "lciaCosts"
+    ],
+    [
+     "Рекомендовані застереження",
+     "lciaCla"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Один, якщо сторони письмово не погодили інше; LCIA Court може визначити, що потрібні три.",
+    "ref": "ст. 5.8",
+    "s": "lciaRules",
+    "chk": false
+   },
+   "seat": {
+    "v": "Лондон, якщо сторони письмово не погодили інше; склад може обрати інше місце, якщо вважає його доречнішим.",
+    "ref": "ст. 16.2",
+    "s": "lciaRules",
+    "chk": false
+   },
+   "exp": {
+    "v": "Окремої прискореної процедури правила не містять; у разі виняткової терміновості сторона може просити прискорене формування складу.",
+    "ref": "ст. 9A",
+    "s": "lciaRules",
+    "chk": false
+   },
+   "ea": {
+    "v": "Так; він може змінити чи скасувати свій наказ і винести додаткове рішення щодо невирішених вимог.",
+    "ref": "ст. 9B",
+    "s": "cmsLcia",
+    "chk": false
+   },
+   "early": {
+    "v": "Склад може визнати вимогу чи заперечення явно поза юрисдикцією, неприйнятним або явно безпідставним.",
+    "ref": "ст. 22.1(viii)",
+    "s": "aoLcia",
+    "chk": false
+   },
+   "time": {
+    "v": "Склад намагається винести остаточне рішення не пізніше 3 місяців після останнього подання сторін.",
+    "ref": "ст. 15.10",
+    "s": "sidleyLcia",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Змістовної перевірки немає; LCIA Court передає сторонам рішення, засвідчене Реєстратором.",
+    "ref": "ст. 26.7",
+    "s": "lciaRules",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Внутрішньої апеляції правила не передбачають.",
+    "ref": "",
+    "s": "lciaRules",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Правила такого положення не містять.",
+    "ref": "",
+    "s": "lciaRules",
+    "chk": false
+   },
+   "file": {
+    "v": "Запит і відповідь подаються електронно, зокрема через електронну систему подання LCIA.",
+    "ref": "ст. 4.1",
+    "s": "lciaRules",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Формування складу",
+    "v": "LCIA Court призначає склад невдовзі після спливу 28 днів від початку арбітражу (у редакції 2014 р. було 35).",
+    "ref": "ст. 5.6",
+    "s": "nrfLcia",
+    "chk": false
+   },
+   {
+    "l": "Консолідація",
+    "v": "Розширені повноваження об'єднувати арбітражі або вести їх одночасно.",
+    "ref": "ст. 22A",
+    "s": "milbankLcia",
+    "chk": false
+   },
+   {
+    "l": "Електронні комунікації",
+    "v": "Запит на арбітраж подається в електронній формі; рішення можна підписати електронно.",
+    "ref": "ст. 4.1; 26.2",
+    "s": "wcLcia",
+    "chk": false
+   },
+   {
+    "l": "Секретар складу",
+    "v": "Дозволений.",
+    "ref": "",
+    "s": "mofoLcia",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "LCIA Guidance Note for Parties and Arbitrators (2023)",
+    "d": "Офіційна настанова, що об'єднала попередні Notes for Parties, Notes for Arbitrators і Notes on Emergency Procedures.",
+    "s": "lciaGN"
+   }
+  ],
+  "commentaries": [
+   {
+    "t": "M. Scherer, L. Richman, R. Gerbay, Arbitrating under the 2020 LCIA Rules: A User's Guide (Kluwer, 2021)",
+    "d": "Коментар до чинних правил 2020.",
+    "s": "bkLcia",
+    "k": "book"
+   }
+  ],
+  "cNote": "",
+  "gNote": ""
+ },
+ {
+  "id": "lmaa",
+  "code": "LMAA",
+  "city": "Лондон",
+  "region": "Європа",
+  "kind": "mar",
+  "name": "Лондонська асоціація морських арбітрів",
+  "rules": "LMAA Terms 2021",
+  "inForce": "01.05.2021",
+  "applies": "Стандартне застереження LMAA відсилає до Terms, чинних на дату початку арбітражу. Terms застосовуються, коли арбітри приймають призначення на умовах LMAA.",
+  "appliesSrc": "lmaa",
+  "basis": "дата початку арбітражу",
+  "history": [
+   {
+    "ed": "2021",
+    "date": "01.05.2021",
+    "cur": true,
+    "src": "lmaaNew",
+    "items": [
+     "Одночасно оновлено LMAA Terms, Intermediate Claims Procedure і Small Claims Procedure."
+    ]
+   },
+   {
+    "ed": "2017",
+    "date": "01.05.2017",
+    "src": "hfwLmaa",
+    "items": [
+     "Сторони і склад прямо зобов'язані забезпечувати економність і ефективність процесу."
+    ]
+   },
+   {
+    "ed": "2012",
+    "date": "01.01.2012",
+    "src": "lmaa2012",
+    "items": [
+     "Попередня редакція Terms."
+    ]
+   }
+  ],
+  "clause": {
+   "text": null,
+   "note": "Застереження LMAA передбачає: англійське право; арбітраж в Англії за Arbitration Act 1996; LMAA Terms, чинні на дату початку арбітражу; три арбітри з 14-денним механізмом переходу до одноосібного арбітра; Small Claims Procedure для вимог до US$100 000; за згодою Intermediate Claims Procedure для вимог до US$400 000. Дослівний текст беріть з PDF LMAA.",
+   "src": "lmaaCla"
+  },
+  "costs": {
+   "filing": "Інституційного реєстраційного збору немає",
+   "filingSrc": "lmaa",
+   "admin": "Гонорари складу залежать насамперед від часу, витраченого на справу; рішення видається після оплати його вартості.",
+   "adminSrc": "lmaaNotes",
+   "cap": "Для SCP апеляцію до суду виключено, що впливає на загальні витрати",
+   "capSrc": "lmaaScp",
+   "calc": "lmaa"
+  },
+  "cms": "немає (ad hoc)",
+  "verified": AS_OF,
+  "doc": {
+   "page": "lmaa",
+   "pdf": "lmaaPdf",
+   "copy": "",
+   "other": [
+    [
+     "Застереження LMAA, PDF",
+     "lmaaCla"
+    ],
+    [
+     "Small Claims Procedure 2021, PDF",
+     "lmaaScp"
+    ],
+    [
+     "Intermediate Claims Procedure 2021, PDF",
+     "lmaaIcp"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "За застереженням LMAA: три арбітри (по одному від сторони, третього обирають двоє). Якщо інша сторона не призначить арбітра протягом 14 календарних днів після повідомлення, арбітр ініціатора може стати одноосібним; сторони можуть письмово погодити одноосібного арбітра.",
+    "ref": "",
+    "s": "lmaaCla",
+    "chk": false
+   },
+   "seat": {
+    "v": "Англія, якщо сторони не домовились інакше; застосовне до арбітражної угоди право англійське.",
+    "ref": "п. 6(a), (b)",
+    "s": "lmaaPdf",
+    "chk": false
+   },
+   "exp": {
+    "v": "Якщо ні вимога, ні зустрічна вимога не перевищують US$100 000 (або іншої погодженої суми); апеляцію до суду виключено.",
+    "ref": "SCP 2021",
+    "s": "lmaaScp",
+    "chk": false
+   },
+   "ea": {
+    "v": "Terms такого механізму не містять.",
+    "ref": "",
+    "s": "lmaaPdf",
+    "chk": false
+   },
+   "early": {
+    "v": "Окремої процедури раннього вирішення Terms не містять; у Questionnaire сторони вказують, чи можна вирішити окремі питання як попередні.",
+    "ref": "Третій додаток",
+    "s": "lmaaPdf",
+    "chk": false
+   },
+   "time": {
+    "v": "Рішення зазвичай має бути готове не пізніше 6 тижнів після завершення провадження, у термінових справах значно швидше (орієнтир, не обов'язковий строк).",
+    "ref": "п. 23",
+    "s": "lmaaPdf",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Немає: арбітраж неадмініструваний.",
+    "ref": "",
+    "s": "lmaa",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Внутрішньої апеляції немає: LMAA не адмініструє справи.",
+    "ref": "",
+    "s": "lmaa",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Положення про фінансування третьою стороною Terms не містять.",
+    "ref": "",
+    "s": "lmaaPdf",
+    "chk": false
+   },
+   "file": {
+    "v": "Немає (ad hoc).",
+    "ref": "",
+    "s": "lmaa",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Природа",
+    "v": "Асоціація арбітрів, а не адміністративна інституція: Terms є процедурними правилами для ad hoc арбітражу в Лондоні.",
+    "ref": "",
+    "s": "lmaa",
+    "chk": false
+   },
+   {
+    "l": "Застосовне право",
+    "v": "Arbitration Act 1996 і Arbitration Act 2025.",
+    "ref": "",
+    "s": "lmaa",
+    "chk": false
+   },
+   {
+    "l": "Процедура середніх вимог (ICP)",
+    "v": "За згодою сторін для вимог понад межу SCP до US$400 000 (або іншої погодженої суми).",
+    "ref": "ICP 2021",
+    "s": "lmaaIcp",
+    "chk": false
+   },
+   {
+    "l": "Обсяг практики (2025)",
+    "v": "3 469 призначень, близько 2 015 справ, 563 рішення.",
+    "ref": "",
+    "s": "lmaaStats",
+    "chk": false
+   },
+   {
+    "l": "Підписання рішення",
+    "v": "Рішення можна підписати електронно і в кількох примірниках та надіслати сторонам e-mail, якщо сторони чи склад не вирішать інакше.",
+    "ref": "Terms 2021",
+    "s": "lmaaPdf",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "Guidelines on LMAA Terms 2021",
+    "d": "Процедурні настанови LMAA до Terms 2021.",
+    "s": "lmaaGuideT"
+   },
+   {
+    "t": "Guidelines on Procedure under the Intermediate Claims Procedure 2021",
+    "d": "Настанови до процедури середніх вимог (ICP).",
+    "s": "lmaaIcpG"
+   },
+   {
+    "t": "Guidelines on Procedure under the Small Claims Procedure 2021",
+    "d": "Настанови до процедури малих вимог (SCP).",
+    "s": "lmaaScpG"
+   },
+   {
+    "t": "Guidelines on the Use of AI in Arbitration (2025)",
+    "d": "Настанови LMAA щодо використання ШІ.",
+    "s": "lmaaAi"
+   },
+   {
+    "t": "Guidelines for the Conduct of Virtual and Semi-Virtual Hearings 2021",
+    "d": "Настанови LMAA щодо віртуальних слухань.",
+    "s": "lmaaVirtual"
+   },
+   {
+    "t": "Notes on London Arbitration",
+    "d": "Офіційні пояснення LMAA для сторін.",
+    "s": "lmaaNotes"
+   }
+  ],
+  "commentaries": [
+   {
+    "t": "Commentary on the LMAA Terms 2021",
+    "d": "Офіційний коментар LMAA до Terms 2021. Коментарі до попередніх редакцій зібрано на сторінці LMAA.",
+    "s": "lmaaComm",
+    "k": "official"
+   },
+   {
+    "t": "Commentary on the LMAA Intermediate Claims Procedure 2021",
+    "d": "Офіційний коментар LMAA до ICP 2021.",
+    "s": "lmaaCommIcp",
+    "k": "official"
+   },
+   {
+    "t": "Commentary on the LMAA Small Claims Procedure 2021",
+    "d": "Офіційний коментар LMAA до SCP 2021.",
+    "s": "lmaaCommScp",
+    "k": "official"
+   },
+   {
+    "t": "C. Ambrose, K. Maxwell, M. Collett, London Maritime Arbitration, 4th ed. (Informa Law from Routledge, 2017)",
+    "d": "Коментар до практики LMAA на основі Terms 2017. Редакцію 2021 не охоплює.",
+    "s": "bkLmaa",
+    "k": "book"
+   }
+  ],
+  "cNote": "",
+  "gNote": ""
+ },
+ {
+  "id": "hkiac",
+  "code": "HKIAC",
+  "city": "Гонконг",
+  "region": "Азія",
+  "kind": "com",
+  "name": "Гонконзький міжнародний арбітражний центр",
+  "rules": "HKIAC Administered Arbitration Rules 2024",
+  "inForce": "01.06.2024",
+  "applies": "До арбітражів, розпочатих 01.06.2024 або пізніше, за угодами, що відсилають до правил HKIAC або до арбітражу, адмініструваного HKIAC.",
+  "appliesSrc": "lwHk",
+  "basis": "дата початку арбітражу",
+  "history": [
+   {
+    "ed": "2024",
+    "date": "01.06.2024",
+    "cur": true,
+    "src": "hsfHk",
+    "items": [
+     "Уточнено прискорену процедуру: письмовий розгляд, продовження строку «у належних випадках», відмова від неї на прохання складу.",
+     "Попередні питання і етапний розгляд (ст. 13.6); нові повноваження HKIAC щодо арбітрів (ст. 13.10).",
+     "Надзвичайний арбітр може видавати попередні накази (Додаток 4).",
+     "Положення про різноманітність, інформаційну безпеку і вплив на довкілля."
+    ]
+   },
+   {
+    "ed": "2018",
+    "date": "01.11.2018",
+    "src": "hk2018news",
+    "items": [
+     "Запроваджено процедуру раннього вирішення (ст. 43), положення про розкриття фінансування третьою стороною, одночасні провадження."
+    ]
+   },
+   {
+    "ed": "2013",
+    "date": "01.11.2013",
+    "src": "hk2013",
+    "items": [
+     "Редакція 2013 р."
+    ]
+   }
+  ],
+  "clause": {
+   "text": "Any dispute, controversy, difference or claim arising out of or relating to this contract, including the existence, validity, interpretation, performance, breach or termination thereof or any dispute regarding non-contractual obligations arising out of or relating to it shall be referred to and finally resolved by arbitration administered by the Hong Kong International Arbitration Centre (HKIAC) under the HKIAC Administered Arbitration Rules in force when the Notice of Arbitration is submitted.\n\nThe law of this arbitration clause shall be ... (Hong Kong law).\nThe seat of arbitration shall be ... (Hong Kong).\nThe number of arbitrators shall be ... (one or three). The arbitration proceedings shall be conducted in ... (insert language).",
+   "note": "З 2024 р. застереження також пропонує обрати спосіб розрахунку гонорару складу (погодинно або за сумою спору).",
+   "src": "hkiacPdf"
+  },
+  "costs": {
+   "filing": "HK$10 000 з 01.01.2026 (раніше HK$8 000)",
+   "filingSrc": "gan26",
+   "admin": "Адміністративний збір росте із сумою спору (підвищено з 01.01.2026). Гонорари складу погодинно (Schedule 2) або за сумою спору (Schedule 3).",
+   "adminSrc": "djHk",
+   "cap": "Відвід арбітра: HK$50 000",
+   "capSrc": "hkiacFees",
+   "calc": "hkiacFees"
+  },
+  "cms": "погоджене онлайн-сховище (ст. 3.1(e))",
+  "verified": AS_OF,
+  "doc": {
+   "page": "hkiacRules",
+   "pdf": "hkiacPdf",
+   "copy": "Офіційний PDF відкривається зі сторінки HKIAC (кнопка English); тут дано копію для прямого відкриття.",
+   "other": [
+    [
+     "Збори за правилами 2024",
+     "hkiacFees"
+    ],
+    [
+     "Прес-реліз HKIAC",
+     "hkiacPr"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Якщо сторони не погодили протягом 30 днів після отримання відповідачем повідомлення, HKIAC вирішує, один чи три арбітри.",
+    "ref": "ст. 6.1",
+    "s": "hkiacPdf",
+    "chk": false
+   },
+   "seat": {
+    "v": "Гонконг, якщо склад не визначить, що доречніше інше місце.",
+    "ref": "ст. 14.1",
+    "s": "hkiacPdf",
+    "chk": false
+   },
+   "exp": {
+    "v": "За згодою сторін, якщо сума спору не перевищує HK$50 млн (з 01.01.2026; раніше HK$25 млн), або у виняткових випадках; можна вирішити лише на письмових матеріалах.",
+    "ref": "ст. 42",
+    "s": "gan26",
+    "chk": false
+   },
+   "ea": {
+    "v": "Так; може видавати попередні або тимчасові накази до рішення.",
+    "ref": "Додаток 4, п. 10",
+    "s": "lwHk",
+    "chk": false
+   },
+   "early": {
+    "v": "Так; окремо склад може виділяти попередні питання і проводити розгляд етапами.",
+    "ref": "ст. 43; 13.6",
+    "s": "fangdaHk",
+    "chk": false
+   },
+   "time": {
+    "v": "6 місяців від передачі справи складу; HKIAC може продовжити «у належних випадках».",
+    "ref": "ст. 42.2(f)",
+    "s": "hkiacPdf",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Змістовної перевірки немає; HKIAC скріплює рішення печаткою і передає сторонам.",
+    "ref": "ст. 35.6",
+    "s": "hkiacPdf",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Внутрішньої апеляції правила не передбачають.",
+    "ref": "",
+    "s": "hkiacPdf",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Розкриття фінансування.",
+    "ref": "ст. 44",
+    "s": "hkiacPdf",
+    "chk": false
+   },
+   "file": {
+    "v": "Окремої платформи правила не називають; допускається погоджене сторонами захищене онлайн-сховище.",
+    "ref": "ст. 3.1(e)",
+    "s": "hkiacPdf",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Конфіденційність і безпека",
+    "v": "Конфіденційність; окреме положення про інформаційну безпеку.",
+    "ref": "ст. 45, 45A",
+    "s": "hkiacPdf",
+    "chk": false
+   },
+   {
+    "l": "Забезпечення витрат",
+    "v": "Передбачено.",
+    "ref": "ст. 24",
+    "s": "hkiacPdf",
+    "chk": false
+   },
+   {
+    "l": "Несплата депозитів",
+    "v": "HKIAC може призупинити або припинити адміністрування, якщо депозити не сплачено протягом 30 днів.",
+    "ref": "ст. 41.4(a)",
+    "s": "weilHk",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "HKIAC Practice Notes",
+    "d": "Призначення арбітрів (2021), відвід арбітра (2019), консолідація (2016), витрати арбітражу.",
+    "s": "hkiacPN"
+   },
+   {
+    "t": "Practice Note on Compatibility of Arbitration Clauses (20.01.2025)",
+    "d": "Сумісність застережень для консолідації і арбітражу за кількома договорами (опис HSF Kramer).",
+    "s": "hsfHkPN"
+   }
+  ],
+  "commentaries": [
+   {
+    "t": "M. J. Moser, C. Bao, A Guide to the HKIAC Arbitration Rules, 2nd ed. (Oxford University Press, 2022)",
+    "d": "Постатейний коментар до правил 2018. Редакцію 2024 не охоплює.",
+    "s": "bkHk2",
+    "k": "book"
+   }
+  ],
+  "cNote": "",
+  "gNote": ""
+ },
+ {
+  "id": "icac",
+  "code": "МКАС",
+  "city": "Київ",
+  "region": "Європа",
+  "country": "Україна",
+  "kind": "com",
+  "name": "Міжнародний комерційний арбітражний суд при ТПП України",
+  "rules": "Регламент МКАС (2018) зі змінами, чинними з 18.02.2025",
+  "inForce": "18.02.2025",
+  "applies": "Регламент застосовується до справ, прийнятих до провадження з 01.01.2018; для раніших справ діє Регламент 2007 р., якщо сторони не домовились інакше (ст. 72(3)–(4)).",
+  "appliesSrc": "icacReg",
+  "basis": "дата прийняття справи",
+  "history": [
+   {
+    "ed": "02.2025",
+    "date": "18.02.2025",
+    "cur": true,
+    "src": "icacReg",
+    "check": true,
+    "items": [
+     "Чинна редакція (останні зміни за рішенням Президії № 20/1). Регламент не містить переліку змін, тому їх зміст не верифіковано."
+    ]
+   },
+   {
+    "ed": "07.2024",
+    "date": "12.07.2024",
+    "src": "yg24",
+    "items": [
+     "Нова ст. 17: позов з вимогами з кількох договорів."
+    ]
+   },
+   {
+    "ed": "2022",
+    "date": "01.07.2022",
+    "src": "icacZm22",
+    "check": true,
+    "items": [
+     "У 2022 р. Регламент змінювали двічі, зокрема рішенням Президії ТПП № 9(3.2) від 01.07.2022; зміст змін не верифіковано."
+    ]
+   },
+   {
+    "ed": "11.2020",
+    "date": "01.11.2020",
+    "src": "yg20",
+    "items": [
+     "Зміни для поступового переходу до цифрового розгляду, спрощення процедур і з урахуванням судової практики оскарження."
+    ]
+   },
+   {
+    "ed": "2018",
+    "date": "01.01.2018",
+    "src": "liga17",
+    "items": [
+     "Новий Регламент (затверджено рішенням № 25(6) від 27.07.2017): розділ про забезпечувальні заходи і зустрічне забезпечення; максимальний арбітражний збір US$350 000."
+    ]
+   }
+  ],
+  "clause": {
+   "text": "«[...] підлягають вирішенню у Міжнародному комерційному арбітражному суді при Торгово-промисловій палаті України згідно з його Регламентом».\n\n«Арбітражний суд складається з ___» (одноособового або трьох арбітрів).\n«Місцем проведення засідання Арбітражного суду є ___» (місто).\n«Мовою (мовами) арбітражного розгляду є ___».",
+   "note": "Наведено ключову частину рекомендованого застереження; на початку воно охоплює спори щодо укладення, тлумачення, виконання, порушення, припинення чи недійсності договору. Повний текст у PDF МКАС.",
+   "src": "icacCla"
+  },
+  "costs": {
+   "filing": "Реєстраційний збір US$600 (неповернений, зараховується в арбітражний збір)",
+   "filingSrc": "jvs",
+   "admin": "Арбітражний збір за регресивною шкалою: мінімум US$1 800 (позов до US$10 000); понад US$50 млн US$118 700 + 0,1%, максимум US$350 000. Одноособовий арбітр: на 20% менше; вимоги з кількох договорів рахуються окремо.",
+   "adminSrc": "jvs",
+   "cap": "Розгляд двома і більше мовами: додатково US$400",
+   "capSrc": "jvs",
+   "calc": "icacReg"
+  },
+  "cms": "електронне подання і паперові примірники (ст. 11)",
+  "verified": AS_OF,
+  "doc": {
+   "page": "icacReg",
+   "pdf": "icacReg",
+   "copy": "",
+   "other": [
+    [
+     "Рекомендоване застереження, PDF",
+     "icacCla"
+    ],
+    [
+     "Звіт МКАС за 2025 р., PDF",
+     "icacRep"
+    ]
+   ]
+  },
+  "std": {
+   "arb": {
+    "v": "Три, якщо сторони не домовились; Президія МКАС (або Голова від її імені) може вирішити, що справу розгляне одноособовий арбітр. У 2025 р. 90,2% справ розглянуто одноособово.",
+    "ref": "ст. 30(1)",
+    "s": "icacReg",
+    "chk": false
+   },
+   "seat": {
+    "v": "Київ; слухання можуть відбуватися деінде, але місцем арбітражу залишається Київ.",
+    "ref": "ст. 39",
+    "s": "icacReg",
+    "chk": false
+   },
+   "exp": {
+    "v": "Якщо сторони передбачили його в арбітражній угоді або погодили не пізніше відзиву; одноособовий арбітр; рішення протягом 20 днів після слухання. Можливий розгляд лише на документах.",
+    "ref": "ст. 45, 46",
+    "s": "icacReg",
+    "chk": false
+   },
+   "ea": {
+    "v": "Вирішує Голова МКАС; постанова обов'язкова і виконується негайно. За аналітикою ЮРЛІГА (2018), окремого механізму примусового виконання рішень Голови закон не передбачає.",
+    "ref": "ст. 25",
+    "s": "jvs",
+    "chk": false
+   },
+   "early": {
+    "v": "Окремої процедури в Регламенті не знайдено.",
+    "ref": "",
+    "s": "icacReg",
+    "chk": false
+   },
+   "time": {
+    "v": "Розгляд не довше 6 місяців від формування складу (Президія може продовжити); рішення протягом 30 днів після завершення слухання.",
+    "ref": "ст. 38; 60(3)",
+    "s": "icacReg",
+    "chk": false
+   },
+   "scrut": {
+    "v": "Генеральний секретар перевіряє проєкт рішення щодо форми і помилок; склад не виносить остаточне рішення до розгляду рекомендацій Президією МКАС.",
+    "ref": "ст. 60(7)",
+    "s": "icacReg",
+    "chk": false
+   },
+   "appeal": {
+    "v": "Внутрішнього оскарження Регламент не передбачає; рішення можна оскаржити лише до суду в порядку ст. 34 Закону України «Про міжнародний комерційний арбітраж».",
+    "ref": "",
+    "s": "icacReg",
+    "chk": false
+   },
+   "tpf": {
+    "v": "Окремого положення в Регламенті не знайдено.",
+    "ref": "",
+    "s": "icacReg",
+    "chk": false
+   },
+   "file": {
+    "v": "В електронній формі до Секретаріату і щонайменше три паперові примірники; окремої онлайн-платформи Регламент не передбачає.",
+    "ref": "ст. 11",
+    "s": "icacReg",
+    "chk": false
+   }
+  },
+  "extra": [
+   {
+    "l": "Позов з кількох договорів",
+    "v": "Голова може прийняти позов з вимогами з кількох договорів, якщо їх можна виділити в окремі позови (з 12.07.2024).",
+    "ref": "ст. 17",
+    "s": "yg24",
+    "chk": false
+   },
+   {
+    "l": "Мова",
+    "v": "Остаточно визначає склад арбітражу; первісно Генеральний секретар з урахуванням мови договору, листування і місцезнаходження сторін.",
+    "ref": "ст. 40(1)",
+    "s": "icacReg",
+    "chk": false
+   },
+   {
+    "l": "Компетенція (Закон № 4856-IX)",
+    "v": "З 21.05.2026: тест міжнародності за ЮНСІТРАЛ; інвестиційні спори з державою і спори за облігаціями; поширюється і на угоди, укладені раніше.",
+    "ref": "",
+    "s": "jvs",
+    "chk": false
+   },
+   {
+    "l": "Санкційний елемент",
+    "v": "Комплаєнс-політика МКАС і МАК від 06.03.2024 щодо справ із підсанкційними сторонами.",
+    "ref": "",
+    "s": "yg24",
+    "chk": false
+   }
+  ],
+  "guidelines": [
+   {
+    "t": "Рекомендації ICAC: Комплаєнс-політика",
+    "d": "Справи за участю підсанкційних осіб.",
+    "s": "icacComp"
+   },
+   {
+    "t": "Правила поведінки арбітра МКАС (затв. Президією МКАС 25.08.2026)",
+    "d": "Включно з вимогами до використання ШІ. Офіційного тексту на сайті МКАС не знайдено, посилання на новину.",
+    "s": "icacConduct"
+   }
+  ],
+  "commentaries": [],
+  "cNote": "Науково-практичного коментаря до чинного Регламенту МКАС не знайдено.",
+  "gNote": ""
+ }
+];
+
+/* ---------- Comparison rows ---------- */
+const CMP = [
+ ["Чинна редакція",{icc:"2026 (01.06.2026)",icdr:"2021 (01.03.2021)",scc:"2023 (01.01.2023)",icsid:"2022 (01.07.2022)",siac:"2025 (01.01.2025)",gafta:"No. 125, 01.07.2026",fosfa:"01.04.2026",lcia:"2020 (01.10.2020)",lmaa:"Terms 2021 (01.05.2021)",hkiac:"2024 (01.06.2024)",icac:"2018 зі змінами (18.02.2025)"}],
+ ["Яку редакцію застосовувати",{icc:"Чинну на дату початку арбітражу",icdr:"Чинну на дату початку арбітражу",scc:"Чинну на дату початку арбітражу",icsid:"Чинну на дату згоди на арбітраж",siac:"Чинну на дату початку арбітражу",gafta:"Чинну на дату контракту",fosfa:"Чинну на дату контракту",lcia:"Чинну на дату початку арбітражу",lmaa:"Чинну на дату початку (за застереженням LMAA)",hkiac:"Чинну на дату початку арбітражу",icac:"Чинну на дату прийняття справи (ст. 72)"}],
+ ["Арбітрів за замовчуванням",{icc:"1 (Суд може визначити 3)",icdr:"1 (Адміністратор може визначити 3)",scc:"Правління вирішує 1 чи 3 (ст. 16(2))",icsid:"3",siac:"1 (Реєстратор може визначити 3)",gafta:"3 (1 за згодою)",fosfa:"по одному від сторони + голова; 1 за згодою",lcia:"1 (LCIA Court може визначити 3)",lmaa:"3 за застереженням; 1 за згодою або за 14-денним механізмом",hkiac:"HKIAC вирішує 1 чи 3 (ст. 6.1)",icac:"3 (Президія може визначити 1)"}],
+ ["Прискорена процедура",{icc:"Авто до US$4 млн; HEAP за згодою",icdr:"Авто до US$500 000",scc:"Окремі правила, за вибором сторін",icsid:"Лише за згодою (Розділ XII)",siac:"Streamlined до S$1 млн; Expedited до S$10 млн",gafta:"Rules No. 126 за згодою",fosfa:"Small Claims Single Tier",lcia:"Немає; прискорене формування складу (ст. 9A)",lmaa:"SCP до US$100 000; ICP до US$400 000",hkiac:"До HK$50 млн (з 01.01.2026)",icac:"За угодою сторін (ст. 45)"}],
+ ["Надзвичайний арбітр",{icc:"Так, включно з ex parte",icdr:"Так (ст. 7)",scc:"Так",icsid:"Ні",siac:"Так, включно з pre-filing",gafta:"Ні",fosfa:"Ні",lcia:"Так (ст. 9B)",lmaa:"Ні",hkiac:"Так (Додаток 4)",icac:"Голова МКАС до формування складу (ст. 25)"}],
+ ["Раннє вирішення",{icc:"Так (ст. 30)",icdr:"Так (ст. 23)",scc:"Так (summary procedure, ст. 39)",icsid:"Так (Правило 41)",siac:"Так, early dismissal (Правило 47)",gafta:"Ні",fosfa:"Ні",lcia:"Так (ст. 22.1(viii))",lmaa:"Ні",hkiac:"Так (ст. 43)",icac:"Ні"}],
+ ["Строк для рішення",{icc:"Встановлює Голова Суду (ст. 34)",icdr:"60 днів після слухання (ст. 33(1))",scc:"6 місяців від передачі (ст. 43)",icsid:"240 днів після подань",siac:"Проєкт до SIAC за 90 днів (Правило 53.2); Streamlined 3 міс.; Expedited 6 міс.",gafta:"не встановлено правилами",fosfa:"не встановлено правилами",lcia:"Орієнтир 3 міс. після подань (ст. 15.10)",lmaa:"Орієнтир 6 тижнів після завершення провадження",hkiac:"Прискорена: 6 міс.",icac:"6 міс. від формування складу (ст. 38)"}],
+ ["Перевірка рішення інституцією",{icc:"Так (ст. 37)",icdr:"Ні",scc:"Ні",icsid:"Ні",siac:"Так, проєкт до Секретаріату (Правило 53.2)",gafta:"Ні",fosfa:"Ні",lcia:"Ні",lmaa:"Ні (неадміністрований)",hkiac:"Ні",icac:"Так, Генсекретар і Президія (ст. 60(7))"}],
+ ["Внутрішнє оскарження",{icc:"Ні",icdr:"Ні",scc:"Ні",icsid:"Анулювання (ст. 52 Конвенції)",siac:"Ні",gafta:"Board of Appeal, 30 днів",fosfa:"Board of Appeal, 28 днів",lcia:"Ні",lmaa:"Ні",hkiac:"Ні",icac:"Ні"}],
+ ["Розкриття фінансування",{icc:"Так (ст. 12(6))",icdr:"На вимогу складу (ст. 14(7)(a))",scc:"Політика SCC (2024)",icsid:"Так (Правило 14)",siac:"Так (Правило 38)",gafta:"Ні",fosfa:"Ні",lcia:"Ні",lmaa:"Ні",hkiac:"Так (ст. 44)",icac:"Ні"}],
+ ["Місце за замовчуванням",{icc:"Визначає Суд ICC",icdr:"Адміністратор попередньо, склад остаточно (ст. 19(1))",scc:"Визначає Правління (ст. 25(1))",icsid:"Місце перебування Центру (ст. 62 Конвенції)",siac:"Визначає склад (Правило 36.1)",gafta:"Англія",fosfa:"Англія (Лондон)",lcia:"Лондон (ст. 16.2)",lmaa:"Лондон (за застереженням)",hkiac:"Гонконг (ст. 14.1)",icac:"Київ (ст. 10)"}],
+ ["Цифрова платформа",{icc:"ICC Case Connect",icdr:"AAA WebFile",scc:"SCC Platform",icsid:"Електронне подання; Box",siac:"SIAC Gateway",gafta:"e-mail (Правило 4.4)",fosfa:"e-mail (Правило 4)",lcia:"Електронна система подання (ст. 4.1)",lmaa:"немає (ad hoc)",hkiac:"Погоджене онлайн-сховище (ст. 3.1(e))",icac:"Електронна форма + папір (ст. 11)"}]
+];
+
+/* ---------- Tracker ---------- */
+const TRACK_RAW = [
+ {d:"2026-10-01",inst:"gafta",k:"fees",t:"Gafta: нові збори першого рівня для вимог з 01.10.2026",x:"Association fee £1 950 плюс £350 за кур'єра, приміщення і друк.",s:"gaftaArb"},
+ {d:"2026-07-07",inst:"lcia",k:"rules",t:"LCIA: офіційні переклади правил 2020 і Schedule of Costs 2023",x:"Дев'ять нових мовних версій.",s:"lciaTr"},
+ {d:"2026-07-01",inst:"gafta",k:"rules",t:"Gafta: нові редакції Rules No. 125 і No. 126",x:"Для контрактів від 01.07.2026. За повідомленням Interlegal, вилучено правила про зразки і процедуру Rye Terms.",s:"gafta125"},
+ {d:"2026-06",inst:"icsid",k:"rules",t:"ICSID: оновлені Model Clauses for Contracts",x:"Перше оновлення модельних застережень з 1993 р., разом із дослідженням договірних справ.",s:"icsidClaNews"},
+ {d:"2026-06-01",inst:"icc",k:"rules",t:"ICC: набрали чинності Arbitration Rules 2026",x:"Без обов'язкових Terms of Reference; раннє вирішення; HEAP; поріг EPP US$4 млн; нова Note to Parties.",s:"iccRules"},
+ {d:"2026-06-01",inst:"icc",k:"fees",t:"ICC: нові шкали зборів у доларах США",x:"Для запитів від 01.06.2026.",s:"iccCalc"},
+ {d:"2026-05-21",inst:"icac",k:"law",t:"Україна: набрав чинності Закон № 4856-IX",x:"Розширено компетенцію міжнародного арбітражу, зокрема МКАС: тест міжнародності, інвестиційні спори, спори за облігаціями.",s:"jvs"},
+ {d:"2026-04-01",inst:"fosfa",k:"rules",t:"FOSFA: Rules of Arbitration and Appeal 2026",x:"Уточнено продовження вимоги (Правило 3); подання англійською (Правила 4, 9).",s:"aw87"},
+ {d:"2026-03-11",inst:"lcia",k:"cons",t:"LCIA: консультація щодо нової редакції правил",x:"Тривала до 11.05.2026; мета, зокрема, узгодити правила з Arbitration Act 2025.",s:"lcia"},
+ {d:"2026-01-01",inst:"hkiac",k:"fees",t:"HKIAC: поріг прискореної процедури HK$50 млн; реєстраційний збір HK$10 000",x:"Для справ за правилами 2024 р., поданих з 01.01.2026.",s:"gan26"},
+ {d:"2026-01-13",inst:"gafta",k:"fees",t:"Gafta: ставка Board of Appeal £225 за годину",x:"Для апеляцій, поданих з 13.01.2026.",s:"gaftaArb"},
+ {d:"2025-10-01",inst:"gafta",k:"rules",t:"Gafta: зміни до Rules 125 і 126",x:"E-mail-подання (Правило 4.4); коротший строк депозиту в 126.",s:"gaftaGc25"},
+ {d:"2025-09-01",inst:"icdr",k:"fees",t:"ICDR: нова International Arbitration Fee Schedule",x:"Initial Filing Fee від US$1 450.",s:"icdrFees25"},
+ {d:"2025-08-01",inst:"law",k:"law",t:"Англія: набрав чинності Arbitration Act 2025",x:"Стосується арбітражів з місцем в Англії: Gafta, FOSFA, LCIA, LMAA.",s:"lmaaAct"},
+ {d:"2025-02-18",inst:"icac",k:"rules",t:"МКАС: зміни до Регламенту",x:"Чинна редакція Регламенту і Положення про збори; зміст змін не верифіковано.",s:"jvs"},
+ {d:"2025-04-01",inst:"fosfa",k:"rules",t:"FOSFA: редакція 1 April 2025",x:"Зміст змін не верифіковано.",s:"fosfaList"},
+ {d:"2025-02-21",inst:"scc",k:"cons",t:"SCC: оголошено перегляд Арбітражних правил",x:"Збір пропозицій користувачів; дату нової редакції не оголошено.",s:"sccPolicy"},
+ {d:"2025-01-01",inst:"siac",k:"rules",t:"SIAC: набрали чинності SIAC Rules 2025",x:"Streamlined до S$1 млн, Expedited до S$10 млн, Правила 38, 46.",s:"covSiac"},
+ {d:"2025-01-01",inst:"siac",k:"fees",t:"SIAC: нова Schedule of Fees",x:"Реєстраційний збір S$3 000 для іноземних сторін.",s:"siacFees"},
+ {d:"2024-07-12",inst:"icac",k:"rules",t:"МКАС: нова ст. 17 про позови з кількох договорів",x:"Голова може прийняти позов, якщо вимоги можна виділити в окремі позови.",s:"yg24"},
+ {d:"2024-06-01",inst:"hkiac",k:"rules",t:"HKIAC: набрали чинності Administered Arbitration Rules 2024",x:"Попередні питання, оновлена прискорена процедура, повноваження надзвичайного арбітра.",s:"hkiacRules"},
+ {d:"2024-03-06",inst:"icac",k:"rules",t:"МКАС і МАК: Комплаєнс-політика",x:"Розгляд справ із підсанкційним елементом.",s:"yg24"},
+ {d:"2024-11-26",inst:"scc",k:"rules",t:"SCC: оновлена політика розкриття третіх осіб",x:"Розкриття третіх осіб із суттєвим інтересом у спорі.",s:"sccPolicy"},
+ {d:"2024-04-01",inst:"fosfa",k:"rules",t:"FOSFA: зміни апеляційної процедури",x:"Позиція відповідача до слухання; спільна збірка документів.",s:"aw71"},
+ {d:"2023-12-01",inst:"lcia",k:"fees",t:"LCIA: Schedule of Costs 2023 і Guidance Note",x:"Реєстраційний збір без змін (£1 950); ставки арбітрів до £650 за годину.",s:"lciaNews23"},
+ {d:"2023-09-01",inst:"gafta",k:"rules",t:"Gafta: зміни преамбули і Правила 1.2",x:"Виключна юрисдикція арбітражу Gafta.",s:"gaftaKyiv23"},
+ {d:"2023-07-01",inst:"icsid",k:"fees",t:"ICSID: адміністративний збір US$52 000",x:"Для нових і поточних справ.",s:"icsidFee23"},
+ {d:"2023-01-01",inst:"scc",k:"rules",t:"SCC: Arbitration Rules 2023",x:"Нова назва інституції; вищі адміністративні збори.",s:"acerisScc"}
+];
+
+const TRACK = TRACK_RAW.sort((a,b) => b.d.localeCompare(a.d));
+
+/* ---------- Candidates ---------- */
+const CAND = [
+ {c:"VIAC",n:"Vienna International Arbitral Centre",city:"Відень",why:"Часто обирається у спорах із Центральною і Східною Європою.",s:[]},
+ {c:"DIS",n:"German Arbitration Institute",city:"Берлін / Бонн",why:"Основна німецька інституція.",s:[]},
+ {c:"Swiss",n:"Swiss Arbitration Centre (Swiss Rules)",city:"Женева / Цюрих",why:"Нейтральне місце для спорів між сторонами з різних регіонів.",s:[]},
+ {c:"UNCITRAL",n:"UNCITRAL Arbitration Rules (ad hoc)",city:"",why:"Не інституція, а правила для ad hoc арбітражу; часто адмініструються PCA, ICSID чи SCC.",s:[]}
+];
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const src = k => S[k] ? `<a class="src" href="${esc(S[k].u)}" target="_blank" rel="noopener" title="${esc(S[k].t)}">джерело ↗</a>` : "";
+const srcFull = k => S[k] ? `<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${esc(S[k].t)}</a>` : "";
+const chk = b => b ? `<span class="check">перевірити</span>` : "";
+const KIND = {com:["Комерційний","com"],inv:["Інвестиційний","inv"],cmd:["Товарний","cmd"],mar:["Морський","mar"]};
+const byId = id => INST.find(i => i.id === id);
+const fmtDate = iso => { const [y,m,d] = iso.split("-"); return d ? `${d}.${m}.${y}` : `${m}.${y}`; };
+const decorateCheck = s => esc(s).replace(/\[перевірити\]/g, '<span class="check">перевірити</span>');
+
+let state = {itab:"g", q:"", f:"all", trackF:"all", cmpOn: new Set(INST.map(i => i.id))};
+
+/* ---------- Views ---------- */
+function viewCatalog(){
+  const filters = [["all","Усі"],["com","Комерційні"],["inv","Інвестиційні"],["cmd","Товарні"],["mar","Морські"],["Європа","Європа"],["Америка","Америка"],["Азія","Азія"],["Україна","Україна"]];
+  const latest = TRACK.filter(t => t.k === "rules").slice(0,3);
+  return `
+  <div class="eyebrow">База даних · для команди UCU Vis Moot</div>
+  <h1 class="page">Чинні регламенти провідних арбітражних інституцій</h1>
+  <div class="toolbar">
+    <div class="field"><label for="q">Пошук</label><input id="q" type="search" placeholder="ICC, Стокгольм, зерно, інвестиційний..." value="${esc(state.q)}"></div>
+    <div class="chips" role="group" aria-label="Фільтр">${filters.map(([v,l]) => `<button class="chipbtn" data-f="${v}" aria-pressed="${state.f===v}">${l}</button>`).join("")}</div>
+  </div>
+  <div class="legend"><span class="k-com"><i></i>комерційний</span><span class="k-inv"><i></i>інвестиційний</span><span class="k-cmd"><i></i>товарний</span><span class="k-mar"><i></i>морський</span><span class="muted">· інституцій: <span class="mono" id="count"></span></span></div>
+  <div class="reg" style="margin-top:14px">
+    <div class="reg-head"><span>Код</span><span>Інституція</span><span>Чинний регламент</span><span>Чинний з</span><span>Текст</span><span></span></div>
+    <div id="cards"></div>
+  </div>
+  <p class="lead" style="margin-top:18px">На сторінці кожної інституції в однаковому порядку: текст регламенту, модельне застереження, гайдлайни, коментарі, процесуальні особливості, історія редакцій і вартість. Особливості подано як факти з посиланням на статтю і джерело.</p>
+  <h2 class="sec">Останні зміни правил</h2>
+  <div class="latest" style="border-top:0;margin-top:0">${latest.map(t => `<a class="row" href="#tracker"><span class="date">${fmtDate(t.d)}</span><span><strong>${esc(t.t)}</strong><br><span class="x">${esc(t.x)}</span></span><span class="small" style="color:var(--blue)">Трекер →</span></a>`).join("")}</div>`;
+}
+function renderCards(){
+  const q = state.q.trim().toLowerCase();
+  const list = INST.filter(i => {
+    const fOk = state.f === "all" || i.kind === state.f || i.region === state.f || i.country === state.f || (state.f === "inv" && i.alsoInv);
+    const hay = [i.code,i.name,i.city,i.region,i.country||"",i.rules,KIND[i.kind][0], i.kind==="cmd"?"зерно олія товарний gafta fosfa":"", i.kind==="mar"?"морський фрахт чартер":"", i.id==="icac"?"icac мкас україна тпп":""].join(" ").toLowerCase();
+    return fOk && (!q || hay.includes(q));
+  });
+  $("#count").textContent = list.length;
+  $("#cards").innerHTML = list.length ? list.map(i => `
+    <div class="reg-row k-${i.kind}">
+      <a class="cd" href="#${i.id}">${esc(i.code)}</a>
+      <span><a class="nm" href="#${i.id}">${esc(i.name)}</a><span class="ct">${esc(i.city)} · ${KIND[i.kind][0].toLowerCase()}${i.alsoInv?" та інвестиційний":""}</span></span>
+      <span>${esc(i.rules)}</span>
+      <span class="mono">${esc(i.inForce)}</span>
+      <span class="small"><a href="${esc(S[i.doc.pdf].u)}" target="_blank" rel="noopener">${/\.pdf$/i.test(S[i.doc.pdf].u)?"PDF":"текст"} ↗</a>${i.doc.copy?' <span class="muted">(копія)</span>':""}</span>
+      <a class="go" href="#${i.id}">Відкрити →</a>
+    </div>`).join("") : `<p class="muted" style="padding:16px 0">Нічого не знайдено. Змініть запит або фільтр.</p>`;
+}
+
+const ITABS = [["g","Гайдлайни"],["c","Коментарі"],["f","Особливості"],["h","Історія редакцій"],["p","Вартість"]];
+const CKIND = {book:"книга",official:"офіційний коментар",article:"стаття"};
+const factRow = (l,x) => x ? `<tr><th scope="row">${esc(l)}</th><td>${esc(x.v)} ${chk(x.chk)}</td><td class="ref">${esc(x.ref||"")}</td><td>${src(x.s)}</td></tr>` : `<tr><th scope="row">${esc(l)}</th><td class="muted">Дані ще не внесено.</td><td></td><td></td></tr>`;
+function instPanel(i, t){
+  const host = k => { try { return new URL(S[k].u).hostname.replace(/^www\./,""); } catch(e){ return ""; } };
+  if (t === "g") return i.guidelines.length ? `<ul class="ilist">${i.guidelines.map(g => `<li><a href="${esc(S[g.s].u)}" target="_blank" rel="noopener">${esc(g.t)} ↗</a><div class="small muted">${esc(g.d)} <span class="mono">${esc(host(g.s))}</span></div></li>`).join("")}</ul>${i.gNote?`<p class="small"><span class="check">не знайдено</span> ${esc(i.gNote)}</p>`:""}` : `<p class="small"><span class="check">не знайдено</span> ${esc(i.gNote||"Гайдлайнів інституції не знайдено.")}</p>`;
+  if (t === "c") return `${i.commentaries.length ? `<ul class="ilist">${i.commentaries.map(c => `<li><span class="tag ${c.k==="book"?"inv":c.k==="official"?"com":"mar"}">${CKIND[c.k]}</span> <strong>${esc(c.t)}</strong><div class="small muted">${esc(c.d)} <a href="${esc(S[c.s].u)}" target="_blank" rel="noopener">${c.k==="book"?"опис видання":"відкрити"} ↗</a></div></li>`).join("")}</ul>` : ""}${i.cNote?`<p class="small"><span class="check">не знайдено</span> ${esc(i.cNote)}</p>`:""}${i.commentaries.some(c => c.k==="book")?`<p class="small muted">Книжкові коментарі платні; посилання ведуть на сторінку видання, а не на текст.</p>`:""}`;
+  if (t === "f") return `<div class="scroll"><table class="facts"><tbody>${STD.map(([k,l]) => factRow(l, i.std[k])).join("")}</tbody></table></div>
+    ${i.extra.length ? `<h3 class="sub">Особливості саме цієї інституції</h3><div class="scroll"><table class="facts"><tbody>${i.extra.map(x => factRow(x.l, x)).join("")}</tbody></table></div>` : ""}`;
+  if (t === "h") return `<div class="hist" style="margin-top:8px">${i.history.map(h => `<div class="ed ${h.cur?"cur":""}"><h3>${esc(h.ed)} ${h.date?`<span class="date">· чинна з ${esc(h.date)}</span>`:""} ${h.cur?'<span class="ok">чинна</span>':""}${chk(h.check)}</h3><ul class="plain">${h.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="small">${src(h.src)}</div></div>`).join("")}</div>`;
+  const c = i.costs;
+  return `<table class="facts"><tbody>
+    <tr><th scope="row">Реєстраційний збір</th><td>${esc(c.filing)}</td><td>${src(c.filingSrc)}</td></tr>
+    <tr><th scope="row">Адміністративні збори і гонорари</th><td>${esc(c.admin)}</td><td>${src(c.adminSrc)}</td></tr>
+    <tr><th scope="row">Додатково</th><td>${esc(c.cap)}${c.feesCheck?' <span class="check">перевірити</span>':""}</td><td>${src(c.capSrc)}</td></tr>
+  </tbody></table><p class="small"><a href="${esc(S[c.calc].u)}" target="_blank" rel="noopener">Калькулятор або офіційний тариф ↗</a></p>`;
+}
+function viewInst(i){
+  const pdf = S[i.doc.pdf], isPdf = /\.pdf$/i.test(pdf.u);
+  return `
+  <p class="small" style="margin:0 0 18px"><a href="#catalog">← Каталог</a></p>
+  <div class="inst-head k-${i.kind}"><span class="big">${esc(i.code)}</span><div><div class="eyebrow">${esc(i.city)} · ${KIND[i.kind][0]}</div><h1>${esc(i.name)}</h1></div></div>
+  <p class="lead">Перевірено ${esc(i.verified)}. ${i.note?esc(i.note):""}</p>
+
+  <h2 class="sec">Регламент</h2>
+  <div class="panel">
+    <dl class="kv"><dt>Чинна редакція</dt><dd>${esc(i.rules)}</dd><dt>Чинна з</dt><dd class="mono">${esc(i.inForce)}</dd><dt>Застосування</dt><dd>${esc(i.applies)} ${chk(i.appliesCheck)} ${src(i.appliesSrc)}</dd></dl>
+    <div class="linkrow" style="margin-top:14px">
+      <a class="linkbtn primary" href="${esc(pdf.u)}" target="_blank" rel="noopener">${isPdf?"Текст регламенту, PDF":"Текст регламенту"}${i.doc.copy?" (копія)":""} ↗</a>
+      ${i.doc.page !== i.doc.pdf ? `<a class="linkbtn" href="${esc(S[i.doc.page].u)}" target="_blank" rel="noopener">Офіційна сторінка ↗</a>` : ""}
+      ${i.doc.other.map(([l,k]) => `<a class="linkbtn" href="${esc(S[k].u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}
+    </div>
+    ${i.doc.copy?`<p class="small muted" style="margin:8px 0 0">${esc(i.doc.copy)}</p>`:""}
+  </div>
+
+  <h2 class="sec">Модельне арбітражне застереження</h2>
+  <div class="panel">
+    ${i.clause.text ? `<pre class="clause" id="clause">${esc(i.clause.text)}</pre><div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn" id="copy">Скопіювати текст</button><span id="copied" class="small muted" aria-live="polite"></span></div>` : ""}
+    <p class="small" style="margin:10px 0 0">${esc(i.clause.note)} ${chk(i.clause.check)} ${src(i.clause.src)}</p>
+  </div>
+
+  <div class="itabs" role="tablist" aria-label="Розділи інституції">${ITABS.map(([k,l]) => `<button role="tab" id="tab-${k}" aria-controls="ipanel" aria-selected="${state.itab===k}" data-itab="${k}">${l}${k==="g"?` <span class="n">${i.guidelines.length}</span>`:k==="c"?` <span class="n">${i.commentaries.length}</span>`:""}</button>`).join("")}</div>
+  <div id="ipanel" role="tabpanel" aria-labelledby="tab-${state.itab}">${instPanel(i, state.itab)}</div>`;
+}
+
+function viewCompare(){
+  const cols = INST.filter(i => state.cmpOn.has(i.id));
+  return `
+  <div class="eyebrow">Порівняння</div>
+  <h1 class="page">Процесуальні відмінності</h1>
+  <p class="lead">Значення взято зі сторінок інституцій у цій базі; посилання на статті і джерела відкриваються на сторінці кожної інституції. Оберіть, які інституції показати.</p>
+  <div class="toggle" role="group" aria-label="Інституції в таблиці">${INST.map(i => `<label for="t-${i.id}"><input type="checkbox" id="t-${i.id}" data-cmp="${i.id}" ${state.cmpOn.has(i.id)?"checked":""}> ${esc(i.code)}</label>`).join("")}</div>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th scope="col">Параметр</th>${cols.map(i => `<th scope="col"><a href="#${i.id}">${esc(i.code)}</a></th>`).join("")}</tr></thead>
+    <tbody>${CMP.map(([l,row]) => `<tr><th scope="row">${esc(l)}</th>${cols.map(i => `<td>${decorateCheck(row[i.id]||"")}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+function viewCosts(){
+  return `
+  <div class="eyebrow">Вартість</div>
+  <h1 class="page">Збори інституцій</h1>
+  <p class="lead">Лише офіційні тарифи інституцій, без гонорарів юристів і експертів. Суми подано як у тарифі, без конвертації. Для точного розрахунку відкрийте калькулятор інституції.</p>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th scope="col">Інституція</th><th scope="col">Реєстраційний збір</th><th scope="col">Адміністративні збори і гонорари</th><th scope="col">Додатково</th><th scope="col">Калькулятор</th></tr></thead>
+    <tbody>${INST.map(i => `<tr><th scope="row"><a href="#${i.id}">${esc(i.code)}</a></th><td>${esc(i.costs.filing)} ${src(i.costs.filingSrc)}</td><td>${esc(i.costs.admin)} ${src(i.costs.adminSrc)}</td><td>${esc(i.costs.cap)} ${src(i.costs.capSrc)}${i.costs.feesNoDate?' <span class="check">дата тарифу не вказана</span>':""}${i.costs.feesCheck?' <span class="check">перевірити</span>':""}</td><td><a href="${esc(S[i.costs.calc].u)}" target="_blank" rel="noopener">відкрити ↗</a></td></tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+function viewTracker(){
+  const opts = [["all","Усі"],...INST.map(i => [i.id,i.code]),["law","Законодавство"]];
+  const kinds = {rules:"правила",fees:"тарифи",law:"законодавство",cons:"консультація"};
+  const list = TRACK.filter(t => state.trackF === "all" || t.inst === state.trackF);
+  return `
+  <div class="eyebrow">Трекер змін</div>
+  <h1 class="page">Що змінювали, які і коли</h1>
+  <p class="lead">Хронологія змін до правил, тарифів і законодавства місця арбітражу, від новіших до старіших. Нові записи додаються після щотижневої перевірки джерел (див. «Оповіщення»).</p>
+  <div class="toolbar"><div class="field"><label for="tf">Інституція</label><select id="tf">${opts.map(([v,l]) => `<option value="${v}" ${state.trackF===v?"selected":""}>${esc(l)}</option>`).join("")}</select></div></div>
+  <ol class="timeline">${list.map(t => `<li><div class="date">${fmtDate(t.d)}</div><div><span class="kind ${t.k}">${kinds[t.k]}</span><strong>${esc(t.t)}</strong><div class="small muted">${esc(t.x)} ${src(t.s)}</div></div></li>`).join("")}</ol>`;
+}
+
+function viewAlerts(){
+  const watch = [
+   ["ICC: правила і новини","iccRules"],["ICDR: правила і збори","icdrPage"],["SCC: новини про правила","sccPolicy"],["ICSID: ресурси правил 2022","icsidRes"],["SIAC: офіційний сайт","siacHome"],["Gafta: арбітраж і збори","gaftaArb"],["FOSFA: циркуляри","fosfaCirc"]
+  ];
+  return `
+  <div class="eyebrow">Оповіщення</div>
+  <h1 class="page">Як база залишається актуальною</h1>
+  <p class="lead">Розсилку ще не підключено. Нижче описано, як вона працюватиме, щоб команда могла домовитися про формат.</p>
+  <div class="two">
+    <div class="panel">
+      <h2 class="sec" style="margin-top:0">Щотижнева перевірка</h2>
+      <ol class="plain">
+        <li>Раз на тиждень рутина в Claude переглядає офіційні сторінки інституцій, Global Arbitration Review і Kluwer Arbitration Blog.</li>
+        <li>Кожну знайдену зміну звіряє з офіційним текстом і додає до трекера з датою і посиланням.</li>
+        <li>Оновлює дату «перевірено» на сторінці інституції і знімає або ставить позначку «перевірити».</li>
+        <li>Надсилає команді коротку вижимку: що змінилося, у яких правилах, з якої дати.</li>
+      </ol>
+      <p class="small muted">Опційно: та сама рутина готує тижневий огляд головних новин арбітражу з GAR і Kluwer.</p>
+    </div>
+    <div class="panel">
+      <h2 class="sec" style="margin-top:0">Джерела для моніторингу</h2>
+      <ul class="plain small">
+        ${watch.map(([l,k]) => `<li><a href="${esc(S[k].u)}" target="_blank" rel="noopener">${esc(l)} ↗</a></li>`).join("")}
+        <li><a href="https://globalarbitrationreview.com/" target="_blank" rel="noopener">Global Arbitration Review ↗</a></li>
+        <li><a href="https://legalblogs.wolterskluwer.com/arbitration-blog/" target="_blank" rel="noopener">Kluwer Arbitration Blog ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <h2 class="sec">Хостинг</h2>
+  <div class="panel small">Сторінка є одним HTML-файлом без сервера, тому її можна розмістити на Cloudflare Pages як статичний сайт. Підписку на e-mail для статичного сайту доведеться підключати окремим сервісом розсилок.</div>`;
+}
+
+function viewCandidates(){
+  return `
+  <div class="eyebrow">Кандидати</div>
+  <h1 class="page">Інституції, запропоновані до включення</h1>
+  <p class="lead">Ці інституції ще не внесено до бази. Після погодження командою для кожної буде зібрано той самий набір даних з офіційних джерел.</p>
+  <div class="cands" style="margin-top:26px">${CAND.map(c => `<article class="cand"><div><span class="cd">${esc(c.c)}</span> <span class="check">очікує рішення</span></div><div style="margin-top:4px">${esc(c.n)}${c.city?` <span class="muted small">· ${esc(c.city)}</span>`:""}</div><p class="small muted" style="margin:6px 0 0">${esc(c.why)}</p>${c.s.length?`<div class="small">${c.s.map(k => srcFull(k)).join("<br>")}</div>`:""}</article>`).join("")}</div>`;
+}
+
+/* ---------- Router ---------- */
+function route(){
+  const h = (location.hash || "#catalog").slice(1);
+  const app = $("#app");
+  let view = h;
+  if (byId(h)) { app.innerHTML = viewInst(byId(h)); view = "catalog"; bindInst(byId(h)); }
+  else if (h === "compare") { app.innerHTML = viewCompare(); bindCompare(); }
+  else if (h === "costs") app.innerHTML = viewCosts();
+  else if (h === "tracker") { app.innerHTML = viewTracker(); bindTracker(); }
+  else if (h === "alerts") app.innerHTML = viewAlerts();
+  else if (h === "candidates") app.innerHTML = viewCandidates();
+  else { view = "catalog"; app.innerHTML = viewCatalog(); bindCatalog(); }
+  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.view === view) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+}
+function bindCatalog(){
+  renderCards();
+  $("#q").addEventListener("input", e => { state.q = e.target.value; renderCards(); });
+  document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
+    state.f = b.dataset.f;
+    document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === state.f));
+    renderCards();
+  }));
+}
+function bindInst(i){
+  document.querySelectorAll("[data-itab]").forEach(t => t.addEventListener("click", () => {
+    state.itab = t.dataset.itab;
+    document.querySelectorAll("[data-itab]").forEach(x => x.setAttribute("aria-selected", x.dataset.itab === state.itab));
+    const p = $("#ipanel"); p.innerHTML = instPanel(i, state.itab); p.setAttribute("aria-labelledby","tab-"+state.itab);
+  }));
+  const tl = $(".itabs"); if (tl) tl.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const ks = ITABS.map(x => x[0]); const n = ks[(ks.indexOf(state.itab) + (e.key==="ArrowRight"?1:ks.length-1)) % ks.length];
+    const b = document.querySelector(`[data-itab="${n}"]`); b.click(); b.focus();
+  });
+  const b = $("#copy"); if (!b) return;
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("#clause").textContent); $("#copied").textContent = "Скопійовано."; }
+    catch(e){ $("#copied").textContent = "Не вдалося скопіювати: виділіть текст вручну."; }
+  });
+}
+function bindCompare(){
+  document.querySelectorAll("[data-cmp]").forEach(cb => cb.addEventListener("change", () => {
+    if (cb.checked) state.cmpOn.add(cb.dataset.cmp); else state.cmpOn.delete(cb.dataset.cmp);
+    if (!state.cmpOn.size) { state.cmpOn.add(cb.dataset.cmp); cb.checked = true; }
+    const y = window.scrollY; $("#app").innerHTML = viewCompare(); bindCompare(); window.scrollTo(0,y);
+  }));
+}
+function bindTracker(){
+  $("#tf").addEventListener("change", e => { state.trackF = e.target.value; $("#app").innerHTML = viewTracker(); bindTracker(); });
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
